@@ -33,7 +33,7 @@ DATABASE_URL='postgres://...?sslmode=require' npm run db:migrate
 
 If your provider offers both a pooled and a direct connection string, use the direct one here. `npm run db:migrate` does not read `.env.local`, so pass the variable in the command as shown.
 
-**Do not run `npm run db:seed` against production.** It loads made-up demo programmes, staff and timetables.
+**Do not run `npm run db:seed` against production once real students use it.** It loads made-up demo programmes, staff and timetables. For a demo deployment use `npm run db:seed:demo` (see the README's "Demo data" section).
 
 ## 3. Create the Google sign-in (OAuth) client
 
