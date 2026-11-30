@@ -48,7 +48,7 @@ export function AppShell({ links, user }: { links: NavLink[]; user: User }) {
           aria-controls="app-sidebar"
           aria-expanded={open}
           aria-label={open ? "Close navigation" : "Open navigation"}
-          className="-ml-1 grid size-10 place-items-center rounded-lg text-ink hover:bg-sunken lg:hidden"
+          className="-ml-1 grid size-10 pointer-coarse:size-11 place-items-center rounded-lg text-ink hover:bg-sunken lg:hidden"
         >
           <Icon name={open ? "close" : "menu"} />
         </button>
@@ -78,7 +78,7 @@ export function AppShell({ links, user }: { links: NavLink[]; user: User }) {
             <span className="text-xs text-muted">{user.role}</span>
           </div>
           <form action={signOutAction} className="border-l border-line pl-3">
-            <button className="flex items-center gap-1.5 rounded-md px-2 py-1.5 text-sm font-medium text-muted hover:text-accent">
+            <button className="flex items-center gap-1.5 rounded-md px-2 py-1.5 pointer-coarse:min-h-11 text-sm font-medium text-muted hover:text-accent">
               <Icon name="signout" className="size-4" />
               <span className="hidden sm:inline">Sign out</span>
               <span className="sr-only sm:hidden">Sign out</span>

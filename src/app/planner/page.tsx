@@ -118,7 +118,7 @@ async function Planner({ searchParams }: { searchParams: PageProps<"/planner">["
                   {b.kind === "personal" && b.ref && (
                     <form action={deletePlannerItem}>
                       <input type="hidden" name="id" value={b.ref} />
-                      <button className="grid size-8 place-items-center rounded-md text-muted hover:bg-sunken hover:text-danger" aria-label={`Remove ${b.title}`}>
+                      <button className="grid size-8 place-items-center rounded-md text-muted hover:bg-sunken hover:text-danger pointer-coarse:size-11" aria-label={`Remove ${b.title}`}>
                         <Icon name="trash" className="size-4" />
                       </button>
                     </form>

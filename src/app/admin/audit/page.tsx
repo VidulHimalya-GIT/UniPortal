@@ -70,7 +70,7 @@ async function Audit({ searchParams }: { searchParams: PageProps<"/admin/audit">
           <input id="to" name="to" type="date" defaultValue={filter.to ?? ""} className={input} />
         </div>
         <button className="btn">Filter</button>
-        <Link href="/admin/audit" className="px-2 py-2 text-sm font-medium text-muted underline hover:text-accent">Clear</Link>
+        <Link href="/admin/audit" className="inline-flex items-center px-2 py-2 pointer-coarse:min-h-11 text-sm font-medium text-muted underline hover:text-accent">Clear</Link>
       </form>
       <p id="user-help" className="mt-2 text-xs text-muted">&ldquo;Changed by&rdquo; also matches processes, such as sync: for Sheets imports or seed for demo data.</p>
 

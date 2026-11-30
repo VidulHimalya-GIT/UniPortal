@@ -531,4 +531,8 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .typing span, .assistant-panel:not([hidden]) { animation: none; }
+  /* Still dots read as "writing", stepped so they don't look like a disabled control. */
+  .typing span { opacity: 0.85; }
+  .typing span:nth-child(2) { opacity: 0.6; }
+  .typing span:nth-child(3) { opacity: 0.35; }
 }

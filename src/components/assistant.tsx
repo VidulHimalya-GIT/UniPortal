@@ -119,7 +119,7 @@ export function Assistant({ staff, firstName }: { staff: boolean; firstName: str
               New chat
             </button>
           )}
-          <button type="button" onClick={() => { setOpen(false); buttonRef.current?.focus(); }} aria-label="Close Ask UniPortal" className="grid size-8 place-items-center rounded-md text-night-ink hover:bg-night-raised hover:text-on-night">
+          <button type="button" onClick={() => { setOpen(false); buttonRef.current?.focus(); }} aria-label="Close Ask UniPortal" className="grid size-8 pointer-coarse:size-11 place-items-center rounded-md text-night-ink hover:bg-night-raised hover:text-on-night">
             <Icon name="close" className="size-4" />
           </button>
         </header>
@@ -165,7 +165,7 @@ export function Assistant({ staff, firstName }: { staff: boolean; firstName: str
             placeholder="Ask about your day…"
             className="field max-h-32 min-h-10 flex-1 resize-none"
           />
-          <button className="btn size-10 shrink-0 !p-0" disabled={busy || !input.trim()} aria-label="Send">
+          <button className="btn size-10 shrink-0 !p-0 pointer-coarse:size-11" disabled={busy || !input.trim()} aria-label="Send">
             <Icon name="send" className="size-4" />
           </button>
         </form>

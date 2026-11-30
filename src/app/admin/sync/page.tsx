@@ -64,7 +64,7 @@ async function SyncAdmin() {
                       <form action={toggleSource}>
                         <input type="hidden" name="sourceId" value={src.id} />
                         <input type="hidden" name="enabled" value={String(!src.enabled)} />
-                        <button className="text-sm font-medium underline hover:text-accent">{src.enabled ? "Pause" : "Resume"}</button>
+                        <button className="pointer-coarse:min-h-11 text-sm font-medium underline hover:text-accent">{src.enabled ? "Pause" : "Resume"}</button>
                       </form>
                     )}
                   </td>
