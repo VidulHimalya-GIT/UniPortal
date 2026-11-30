@@ -82,7 +82,7 @@ async function Timetable({ searchParams }: { searchParams: PageProps<"/timetable
       ) : (
         <div className="stagger mt-6 grid gap-3 md:grid-cols-5">
           {days.map((d) => (
-            <section key={d} aria-labelledby={`h-${d}`} className={`rounded-xl p-2 ${d === now.day ? "bg-surface ring-1 ring-night" : ""}`}>
+            <section key={d} aria-labelledby={`h-${d}`} className={`rounded-xl p-2 ${d === now.day ? "bg-sunken" : ""}`}>
               <h2 id={`h-${d}`} className="flex items-center gap-2 px-1 py-1 text-sm font-semibold text-ink-soft">
                 {DAY_LABEL[d]} {d === now.day && <span className="rounded bg-night px-1.5 py-0.5 text-xs font-semibold text-white">Today</span>}
               </h2>

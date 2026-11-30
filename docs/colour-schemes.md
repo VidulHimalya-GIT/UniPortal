@@ -1,29 +1,10 @@
 # Colour schemes
 
-Every colour in UniPortal reads from the variables in the `:root` block at the top of `src/app/globals.css`. To switch scheme, replace the first block of variables (canvas to on-accent) with one below. The status colours (danger, success, warn, info) stay the same in every scheme so "Cancelled", "Pinned" and sync results keep their meaning.
+Every colour in UniPortal reads from the variables in the `:root` block at the top of `src/app/globals.css`. To switch scheme, replace the first block of variables (canvas to on-accent) with one below. The status colours (danger, success, warn, info) stay the same in every scheme so "Cancelled", "Pinned" and sync results keep their meaning, and no scheme uses red or amber as its accent for the same reason.
 
-The shipped IIT scheme uses IIT red as its accent, the one exception to keeping red off the accent. It works because every status also carries a word ("Cancelled", "failed", "delete") and cancelled classes are struck through, so no status depends on colour alone. The other schemes below avoid red and amber accents. Each one also needs the shell variables (`--night` to `--gold`) from the IIT block; keep those as they are.
+The app shell (dark sidebar and date panel) also reads `--night` to `--highlight` from that block. Those are neutrals plus a light accent tint for text on the dark panels; when you swap schemes, retint `--highlight` from the new accent and keep it at 7:1 or better on `--night`.
 
 Each scheme was rendered on the sign-in, dashboard and timetable pages and passed the same axe WCAG 2.1 A/AA rules CI runs. Minimum ratios: body and muted text 5.6:1 or better on every background, white on the accent 5.3:1 or better, input borders 3:1 or better.
-
-## IIT (shipped): IIT red on cool paper, with the old intranet's near-black sidebar.
-
-```css
-:root {
-  --canvas: #f4f5f6;
-  --surface: #ffffff;
-  --sunken: #eceef0;
-  --ink: #202226;
-  --ink-soft: #3a3d42;
-  --muted: #5b6068;
-  --line: #e4e5e8;
-  --line-strong: #878c94;
-  --accent: #c41230;
-  --accent-hover: #a30f27;
-  --accent-soft: #fff0f2;
-  --on-accent: #ffffff;
-}
-```
 
 ## Harbour: navy on cool grey. Formal and calm, the safest fit for a university.
 
@@ -82,7 +63,7 @@ Each scheme was rendered on the sign-in, dashboard and timetable pages and passe
 }
 ```
 
-## Graphite: cobalt on neutral grey. The most neutral; lets content and status colours carry the page.
+## Graphite (shipped): cobalt on neutral grey. The most neutral; lets content and status colours carry the page.
 
 ```css
 :root {

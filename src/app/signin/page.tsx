@@ -8,19 +8,19 @@ const line = (i: number) => ({ "--i": i }) as CSSProperties;
 
 export default function SignInPage({ searchParams }: { searchParams: Search }) {
   return (
-    <main className="grid min-h-screen lg:grid-cols-2">
+    <main className="no-rise grid min-h-screen lg:grid-cols-2">
       <section className="flex flex-col justify-between gap-12 bg-night p-8 text-white sm:p-12 lg:p-16">
         <div className="flex w-fit items-center gap-3 rounded-lg bg-white px-3 py-2.5">
           <Image src="/iit-logo.png" alt="" width={34} height={40} priority className="h-10 w-auto" />
           <span className="text-xs font-bold leading-tight tracking-[0.06em] text-ink">
-            INFORMATICS<br />INSTITUTE OF<br /><span className="text-accent">TECHNOLOGY</span>
+            INFORMATICS<br />INSTITUTE OF<br />TECHNOLOGY
           </span>
         </div>
         <div className="max-w-2xl">
           <h1 className="font-display text-4xl font-bold leading-[1.1] tracking-[-0.03em] sm:text-5xl lg:text-6xl">
             <span className="reveal-line"><span style={line(0)}>Your timetable,</span></span>{" "}
             <span className="reveal-line"><span style={line(1)}>modules and notices,</span></span>{" "}
-            <span className="reveal-line"><span style={line(2)} className="text-gold">in one place.</span></span>
+            <span className="reveal-line"><span style={line(2)} className="text-highlight">in one place.</span></span>
           </h1>
           <p className="fade-late mt-6 max-w-md text-lg leading-relaxed text-night-ink">
             UniPortal is the IIT student intranet. Today&apos;s classes, coming deadlines and notices for your programme, kept up to date every morning.

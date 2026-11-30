@@ -36,7 +36,7 @@ async function Results({ searchParams }: { searchParams: PageProps<"/search">["s
       </form>
       {q && (
         <section aria-live="polite" className="mt-6">
-          <p className="text-sm text-muted">{hits.length === 0 ? `No results for "${q}".` : `${hits.length} results for "${q}".`}</p>
+          <p className="text-sm text-muted">{hits.length === 0 ? `No results for "${q}".` : `${hits.length} ${hits.length === 1 ? "result" : "results"} for "${q}".`}</p>
           <ul className="panel stagger mt-3 divide-y divide-line">
             {hits.map((h, i) => {
               const external = /^(https?:|mailto:)/.test(h.href);

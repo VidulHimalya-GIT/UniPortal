@@ -13,7 +13,7 @@ Constraints: keep every route, label and accessible name the e2e and axe specs u
 
 THESIS: UniPortal becomes the IIT intranet it was meant to replace: a branded campus shell (white topbar with the IIT logo, dark sidebar, serif page titles) wrapped around live timetable data. It refuses the generic SaaS top-nav-and-cards dashboard.
 
-OWN-WORLD: IIT red #C41230 for the active nav, links and primary buttons; near-black #16181A sidebar and date panel; cool paper #f4f5f6 ground; white 12px-radius panels with hairline borders and soft offset shadows; Playfair Display page titles over Inter UI text; gold only as a decorative timeline dot.
+OWN-WORLD: Graphite cobalt #2647a8 (user-chosen scheme, pinned over the intranet red) for the active nav, links and primary buttons; near-black #18181b sidebar and date panel; neutral grey #f5f5f4 ground; white 12px-radius panels with hairline borders and soft offset shadows; Playfair Display page titles over Inter UI text; a light cobalt tint for the one highlighted phrase on dark panels.
 
 STORY: The student sees a greeting and today's date, their quick links, today's classes and a dated timeline of what is coming, with notices beside it. They act by opening a class, the timetable or a link.
 

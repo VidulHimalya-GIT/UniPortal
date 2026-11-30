@@ -19,7 +19,7 @@ export default function Dashboard() {
 }
 
 const KIND_LABEL: Record<string, string> = { deadline: "Deadline", exam: "Exams", holiday: "Holiday", term: "Term", event: "Event" };
-const KIND_DOT: Record<string, string> = { deadline: "var(--accent)", exam: "var(--night)", holiday: "var(--gold)", term: "var(--gold)", event: "var(--line-strong)" };
+const KIND_DOT: Record<string, string> = { deadline: "var(--accent)", exam: "var(--night)", holiday: "var(--line-strong)", term: "var(--line-strong)", event: "var(--line-strong)" };
 
 /** Position in a staggered list, read by the motion CSS. */
 const at = (i: number) => ({ "--i": i }) as CSSProperties;
@@ -27,6 +27,14 @@ const at = (i: number) => ({ "--i": i }) as CSSProperties;
 function greeting(hhmm: string) {
   const h = Number(hhmm.slice(0, 2));
   return h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
+}
+
+function host(url: string) {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return url;
+  }
 }
 
 const tile = (d: Date) => ({
@@ -56,37 +64,17 @@ async function DashboardContent() {
           </h1>
           <p className="mt-2 text-muted">Your classes, dates and notices for today.</p>
         </div>
-        <div className="flex min-w-60 items-center justify-between gap-6 rounded-xl bg-night px-5 py-4 text-white shadow-[0_10px_24px_rgb(22_24_26/0.16)]">
-          <div>
-            <p className="text-xs font-medium text-night-muted">Today</p>
-            <p className="mt-1 font-semibold">{formatDate(now.isoDate, { weekday: "long", day: "numeric", month: "long" })}</p>
-          </div>
+        <div className="flex min-w-60 items-center justify-between gap-6 rounded-xl bg-night px-5 py-3.5 text-white shadow-[0_10px_24px_rgb(22_24_26/0.16)] sm:py-4">
+          <p className="font-semibold">
+            <span className="text-highlight">Today,</span> {formatDate(now.isoDate, { weekday: "long", day: "numeric", month: "long" })}
+          </p>
           <p className="text-right text-sm text-night-ink">
             {!cohort.batchId ? "" : today.length === 0 ? "No classes" : `${today.length} ${today.length === 1 ? "class" : "classes"}`}
           </p>
         </div>
       </div>
 
-      {links.length > 0 && (
-        <nav aria-label="Quick links" className="mt-7">
-          <ul className="stagger grid gap-3 sm:grid-cols-[repeat(auto-fit,minmax(15rem,1fr))]">
-            {links.map((l, i) => (
-              <li key={l.id} style={at(i)}>
-                <a href={l.url} target="_blank" rel="noreferrer" className="group flex h-full items-center gap-3.5 rounded-xl border border-line bg-surface p-3.5 shadow-[var(--shadow-card)] hover:border-accent/40 hover:shadow-[var(--shadow-lift)]">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-accent-soft text-accent">
-                    <Icon name="external" className="size-[1.1rem]" />
-                  </span>
-                  <span className="min-w-0 flex-1 text-sm font-semibold leading-snug">{l.label}</span>
-                  <span className="sr-only">(opens in a new tab)</span>
-                  <Icon name="chevron" className="size-4 shrink-0 text-line-strong transition-transform duration-200 group-hover:translate-x-1 group-hover:text-accent motion-reduce:transform-none" />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      )}
-
-      <div className="mt-6 grid gap-5 lg:grid-cols-[minmax(0,1.6fr)_minmax(18rem,1fr)]">
+      <div className="mt-6 grid gap-5 sm:mt-7 lg:grid-cols-[minmax(0,1.6fr)_minmax(18rem,1fr)]">
         <div className="grid content-start gap-5">
           <section aria-labelledby="today-h" className="panel p-5 sm:p-6">
             <div className="flex items-baseline justify-between gap-4">
@@ -100,9 +88,9 @@ async function DashboardContent() {
             ) : today.length === 0 ? (
               <p className="mt-4 rounded-lg bg-sunken p-4 text-sm text-muted">No classes today.</p>
             ) : (
-              <div className="stagger mt-4 grid gap-3 sm:grid-cols-2">
-                {today.map((s, i) => <div key={s.id} style={at(i)}><SessionCard s={s} showGroup={!cohort.groupId} /></div>)}
-              </div>
+              <ul className="stagger mt-3 divide-y divide-line">
+                {today.map((s, i) => <li key={s.id} style={at(i)} className="py-3.5 last:pb-0"><SessionCard flat s={s} showGroup={!cohort.groupId} /></li>)}
+              </ul>
             )}
           </section>
 
@@ -144,13 +132,13 @@ async function DashboardContent() {
                       <span className="mt-1 text-[0.6875rem] font-bold text-accent">{d.month}</span>
                     </div>
                     <div className="min-w-0">
-                      <p className="flex flex-wrap gap-x-3 text-xs font-semibold text-muted">
+                      <h3 className="font-semibold leading-snug">{n.title}</h3>
+                      <p className="mt-0.5 flex flex-wrap items-center gap-x-3 text-xs font-semibold text-muted">
                         <span>{n.category === "sru" ? "SRU" : "Academic"}</span>
                         {n.pinned && <span className="rounded bg-warn-soft px-1.5 text-warn">Pinned</span>}
                         <span className="sr-only">Posted {d.day} {d.month}</span>
                       </p>
-                      <h3 className="mt-1 font-semibold leading-snug">{n.title}</h3>
-                      <p className="mt-1 text-sm leading-relaxed text-ink-soft">{n.body}</p>
+                      <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{n.body}</p>
                     </div>
                   </li>
                 );
@@ -159,6 +147,24 @@ async function DashboardContent() {
           )}
         </section>
       </div>
+      {links.length > 0 && (
+        <nav aria-label="Quick links" className="mt-5">
+          <ul className="stagger grid gap-3 sm:grid-cols-[repeat(auto-fit,minmax(15rem,1fr))]">
+            {links.map((l, i) => (
+              <li key={l.id} style={at(i)}>
+                <a href={l.url} target="_blank" rel="noreferrer" className="group flex h-full items-center gap-3 rounded-xl border border-line bg-surface px-4 py-3.5 shadow-[var(--shadow-card)] hover:border-accent/40 hover:shadow-[var(--shadow-lift)]">
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-sm font-semibold leading-snug group-hover:text-accent">{l.label}</span>
+                    <span className="block truncate text-xs text-muted">{host(l.url)}</span>
+                  </span>
+                  <span className="sr-only">(opens in a new tab)</span>
+                  <Icon name="external" className="size-4 shrink-0 text-line-strong transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent motion-reduce:transform-none" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
     </>
   );
 }

@@ -87,7 +87,7 @@ export function AppShell({ links, user }: { links: NavLink[]; user: User }) {
         </div>
       </header>
 
-      {open && <div aria-hidden="true" onClick={() => setOpen(false)} className="drawer-backdrop fixed inset-x-0 bottom-0 top-[4.5rem] z-30 bg-night/50 lg:hidden" />}
+      <div aria-hidden="true" data-open={open} onClick={() => setOpen(false)} className="drawer-backdrop fixed inset-x-0 bottom-0 top-[4.5rem] z-30 bg-night/50 lg:hidden" />
 
       <aside
         id="app-sidebar"

@@ -36,7 +36,7 @@ It is IIT's own intranet: personalised by programme, year and group, signed in w
 
 ## Brand Commitments
 
-- The old IIT intranet prototype (`D:\Codex\iit-landing\site`, served at uniportal.live) is the visual and UX guide: IIT logo, IIT red, dark sidebar, serif headings. (Pinned by Vidul, 2026-11-30.)
+- The old IIT intranet prototype (`D:\Codex\iit-landing\site`, served at uniportal.live) is the layout and UX guide: IIT logo, dark sidebar shell, serif headings. Colours stay on the Graphite scheme Vidul chose (`docs/colour-schemes.md`), not the intranet red, because UniPortal is a separate system. (Vidul, 2026-11-30.)
 - Plain, direct copy in British English.
 
 ## Evidence on Hand

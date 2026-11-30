@@ -3,27 +3,27 @@
 /* Colour scheme: every colour in the app reads from these variables.
    Alternatives live in docs/colour-schemes.md; swap one in by replacing this block. */
 :root {
-  /* IIT: the old intranet's red, near-black sidebar and cool paper ground */
-  --canvas: #f4f5f6;
+  /* Graphite: cobalt on neutral grey */
+  --canvas: #f5f5f4;
   --surface: #ffffff;
-  --sunken: #eceef0;
-  --ink: #202226;
-  --ink-soft: #3a3d42;
-  --muted: #5b6068;
-  --line: #e4e5e8;
-  --line-strong: #878c94;
-  --accent: #c41230;
-  --accent-hover: #a30f27;
-  --accent-soft: #fff0f2;
+  --sunken: #e9e9e7;
+  --ink: #18181b;
+  --ink-soft: #333338;
+  --muted: #57575e;
+  --line: #dcdcda;
+  --line-strong: #8c8c90;
+  --accent: #2647a8;
+  --accent-hover: #3459c4;
+  --accent-soft: #e8edfb;
   --on-accent: #ffffff;
 
-  /* Shell: the dark sidebar and date panel */
-  --night: #16181a;
-  --night-raised: #25282c;
-  --night-line: #36393e;
-  --night-ink: #c9cbd0;
-  --night-muted: #a1a5ac;
-  --gold: #c5a059; /* decorative only: fails contrast as text on light grounds */
+  /* Shell: the dark sidebar and date panel, in the scheme's own neutrals */
+  --night: #18181b;
+  --night-raised: #27272b;
+  --night-line: #3a3a3f;
+  --night-ink: #d4d4d6;
+  --night-muted: #a8a8ad;
+  --highlight: #a9bcf2; /* accent tint for text on the dark panels only */
 
   /* Status colours stay the same in every scheme so their meaning never moves. */
   --danger: #9b1c1c;
@@ -60,7 +60,7 @@
   --color-night-line: var(--night-line);
   --color-night-ink: var(--night-ink);
   --color-night-muted: var(--night-muted);
-  --color-gold: var(--gold);
+  --color-highlight: var(--highlight);
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
   --color-danger-line: var(--danger-line);
@@ -128,6 +128,11 @@
     transform: translateY(1px);
   }
 
+  /* Scrolling table regions contain their sr-only labels, so phones never scroll sideways. */
+  .overflow-x-auto {
+    position: relative;
+  }
+
   input[type="checkbox"],
   input[type="radio"] {
     accent-color: var(--accent);
@@ -144,11 +149,7 @@
 @layer components {
   /* Page title block: the intranet's white hero panel with a serif heading. */
   .page-head {
-    border: 1px solid var(--line);
-    border-radius: 0.875rem;
-    background: var(--surface);
-    padding: 1.5rem 1.75rem;
-    box-shadow: var(--shadow-card);
+    padding-bottom: 0.25rem;
   }
   .page-head h1 {
     font-family: var(--font-display);
@@ -289,6 +290,26 @@
     transition: transform 200ms var(--ease-out), color 150ms ease-out;
   }
 
+  /* Sign-in headline lines: the same layout with or without motion. */
+  .reveal-line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+  }
+  .reveal-line > span {
+    display: inline-block;
+  }
+
+  .drawer-backdrop {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms ease-out;
+  }
+  .drawer-backdrop[data-open="true"] {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
   /* Coming-up timeline: a rail with a dot per date. */
   .timeline {
     position: relative;
@@ -328,9 +349,9 @@
     scroll-behavior: smooth;
   }
 
-  /* Pages settle in with a short rise. */
-  #main > main {
-    animation: page-in 420ms var(--ease-out) both;
+  /* Pages settle in with a short rise. Sign-in has its own entrance. */
+  #main > main:not(.no-rise) {
+    animation: page-in 420ms var(--ease-out) backwards;
   }
 
   @keyframes page-in {
@@ -348,21 +369,21 @@
   .stagger > :nth-child(6) { --i: 5; }
   .stagger > :nth-child(n + 7) { --i: 6; }
   .stagger > * {
-    animation: page-in 380ms var(--ease-out) both;
+    animation: page-in 380ms var(--ease-out) backwards;
     animation-delay: calc(min(var(--i, 0), 6) * 45ms + 80ms);
   }
 
   /* The authored moment: the coming-up rail draws down, then each date lands on it. */
   .timeline::before {
-    animation: rail-draw 700ms var(--ease-out) 120ms both;
+    animation: rail-draw 700ms var(--ease-out) 120ms backwards;
     transform-origin: top;
   }
   .timeline > li {
-    animation: date-in 420ms var(--ease-out) both;
+    animation: date-in 420ms var(--ease-out) backwards;
     animation-delay: calc(min(var(--i, 0), 8) * 70ms + 220ms);
   }
   .timeline > li::before {
-    animation: dot-in 380ms var(--ease-out) both;
+    animation: dot-in 380ms var(--ease-out) backwards;
     animation-delay: calc(min(var(--i, 0), 8) * 70ms + 260ms);
   }
 
@@ -384,23 +405,9 @@
   }
 
   /* Sign-in headline: each line rises out of its own mask. */
-  .reveal-line {
-    display: block;
-    overflow: hidden;
-    padding-bottom: 0.08em;
-  }
   .reveal-line > span {
-    display: inline-block;
-    animation: line-up 800ms var(--ease-out) both;
+    animation: line-up 800ms var(--ease-out) backwards;
     animation-delay: calc(var(--i, 0) * 110ms + 100ms);
-  }
-  .drawer-backdrop {
-    animation: fade 200ms ease-out both;
-  }
-  @keyframes fade {
-    from {
-      opacity: 0;
-    }
   }
   @keyframes line-up {
     from {
@@ -408,7 +415,7 @@
     }
   }
   .fade-late {
-    animation: page-in 600ms var(--ease-out) 450ms both;
+    animation: page-in 600ms var(--ease-out) 450ms backwards;
   }
 }
 

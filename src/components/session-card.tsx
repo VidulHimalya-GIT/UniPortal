@@ -6,11 +6,12 @@ const STATUS: Record<string, { label: string; cls: string }> = {
   online: { label: "Online", cls: "bg-info-soft text-info" },
 };
 
-export function SessionCard({ s, showGroup }: { s: Session; showGroup?: boolean }) {
+/** `flat` drops the card frame for rows inside a panel. */
+export function SessionCard({ s, showGroup, flat }: { s: Session; showGroup?: boolean; flat?: boolean }) {
   const st = STATUS[s.status];
   const cancelled = s.status === "cancelled";
   return (
-    <article className={`h-full rounded-xl border p-4 ${cancelled ? "border-danger-line bg-danger-soft/40" : "border-line bg-surface"}`}>
+    <article className={flat ? "" : `h-full rounded-xl border p-4 ${cancelled ? "border-danger-line bg-danger-soft/40" : "border-line bg-surface"}`}>
       <div className="flex items-start justify-between gap-2">
         <p className={`text-xs font-bold tabular-nums ${cancelled ? "text-muted" : "text-accent"}`}>
           {formatTime(s.startTime)} to {formatTime(s.endTime)}

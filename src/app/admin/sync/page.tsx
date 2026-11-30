@@ -76,7 +76,7 @@ async function SyncAdmin() {
         )}
 
         {isSysAdmin && (
-          <form action={addSource} className="mt-5 grid gap-2 rounded-lg border border-dashed border-line-strong bg-canvas p-4 sm:grid-cols-6">
+          <form action={addSource} className="mt-5 grid gap-2 border-t border-line pt-5 sm:grid-cols-6">
             <h3 className="font-semibold sm:col-span-6">Connect a sheet</h3>
             <label className="sr-only" htmlFor="src-name">Name</label>
             <input id="src-name" name="name" placeholder="e.g. CS Year 2 timetable" className={`${input} sm:col-span-2`} required />
@@ -102,13 +102,13 @@ async function SyncAdmin() {
           CSV files only, exported from the agreed template. Rows are matched by their ID column, so uploading the same file again updates those rows
           instead of adding copies. <Link className="link" href="#templates">See the columns for each dataset.</Link>
         </p>
-        <form action={uploadTemplate} className="mt-3 flex flex-wrap items-center gap-2">
+        <form action={uploadTemplate} className="mt-4 flex flex-wrap items-center gap-3">
           <label className="sr-only" htmlFor="up-dataset">Dataset to import</label>
           <select id="up-dataset" name="dataset" className={input} required>
             {DATASETS.map((d) => <option key={d} value={d}>{DATASET_DEFS[d].label}</option>)}
           </select>
           <label className="sr-only" htmlFor="up-file">CSV file</label>
-          <input id="up-file" name="file" type="file" accept=".csv,text/csv" className="text-sm file:mr-3 file:rounded-md file:border file:border-line-strong file:bg-surface file:px-3 file:py-1.5 file:text-sm file:font-medium hover:file:border-accent" required />
+          <input id="up-file" name="file" type="file" accept=".csv,text/csv" className="field min-w-0 flex-1 py-1.5 text-muted file:mr-3 file:cursor-pointer file:rounded-md file:border-0 file:bg-sunken file:px-3 file:py-1 file:text-sm file:font-semibold file:text-ink hover:file:bg-accent-soft hover:file:text-accent sm:max-w-md" required />
           <button className={btn}>Import</button>
         </form>
       </section>
@@ -141,7 +141,7 @@ async function SyncAdmin() {
                     </details>
                   ) : "—"}
                   {r.missingFromSource.length > 0 && (
-                    <p className="mt-1 text-xs text-warn">{r.missingFromSource.length} records are no longer in the sheet (kept, not deleted).</p>
+                    <p className="mt-1 text-xs text-warn">{r.missingFromSource.length} {r.missingFromSource.length === 1 ? "record is" : "records are"} no longer in the sheet (kept, not deleted).</p>
                   )}
                 </td>
               </tr>

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-/** The white title panel every inner page opens with. */
+/** The serif title every inner page opens with, set on the page ground. */
 export function PageHead({ title, children, aside }: { title: string; children?: ReactNode; aside?: ReactNode }) {
   return (
     <div className="page-head flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
@@ -14,4 +14,4 @@ export function PageHead({ title, children, aside }: { title: string; children?:
 }
 
 /** Page wrapper with the shell's padding. */
-export const PAGE = "mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-10 lg:py-8";
+export const PAGE = "mx-auto w-full min-w-0 max-w-7xl px-4 py-6 sm:px-6 lg:px-10 lg:py-8";
