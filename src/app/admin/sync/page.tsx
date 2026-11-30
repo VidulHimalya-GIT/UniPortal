@@ -109,7 +109,7 @@ async function SyncAdmin() {
           </select>
           <label className="sr-only" htmlFor="up-file">CSV file</label>
           <input id="up-file" name="file" type="file" accept=".csv,text/csv" className="field min-w-0 flex-1 py-1.5 text-muted file:mr-3 file:cursor-pointer file:rounded-md file:border-0 file:bg-sunken file:px-3 file:py-1 file:text-sm file:font-semibold file:text-ink hover:file:bg-accent-soft hover:file:text-accent sm:max-w-md" required />
-          <button className={btn}>Import</button>
+          <button className={`${btn} self-stretch`}>Import</button>
         </form>
       </section>
 

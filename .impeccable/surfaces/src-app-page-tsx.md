@@ -17,7 +17,7 @@ OWN-WORLD: Graphite cobalt #2647a8 (user-chosen scheme, pinned over the intranet
 
 STORY: The student sees a greeting and today's date, their quick links, today's classes and a dated timeline of what is coming, with notices beside it. They act by opening a class, the timetable or a link.
 
-FIRST VIEWPORT: Topbar (logo left, search centre, account right), sidebar left, then the serif greeting with the dark date panel on its right, a row of quick-link cards, and the two-column panels: today and coming-up timeline (wide) beside notices.
+FIRST VIEWPORT: Topbar (logo left, search centre, account right), sidebar left, then the serif greeting with the one-line dark date panel on its right, and the two-column panels: today's classes and the coming-up timeline (wide) beside notices. Quick links sit below the panels so today's first class stays in the phone first viewport.
 
 FORM: Intranet shell, position 1 of 1. seed: none (pinned) "using the old IIT intranet as the visual/UX guide".
 

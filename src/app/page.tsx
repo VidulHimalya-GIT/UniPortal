@@ -135,7 +135,7 @@ async function DashboardContent() {
                       <h3 className="font-semibold leading-snug">{n.title}</h3>
                       <p className="mt-0.5 flex flex-wrap items-center gap-x-3 text-xs font-semibold text-muted">
                         <span>{n.category === "sru" ? "SRU" : "Academic"}</span>
-                        {n.pinned && <span className="rounded bg-warn-soft px-1.5 text-warn">Pinned</span>}
+                        {n.pinned && <span className="rounded bg-warn-soft px-1.5 py-0.5 text-warn">Pinned</span>}
                         <span className="sr-only">Posted {d.day} {d.month}</span>
                       </p>
                       <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{n.body}</p>
