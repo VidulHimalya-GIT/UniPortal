@@ -2,6 +2,25 @@
 
 IIT student intranet MVP. Next.js (App Router) full-stack app with Postgres, Drizzle ORM and Auth.js (Google sign-in limited to `@iit.ac.lk`).
 
+Students sign in with their IIT Google account and see their day: today's classes, upcoming calendar dates, announcements and quick links, plus a full timetable filtered by programme, year and group. Department staff keep their timetables and lists in Google Sheets; UniPortal copies them in every morning.
+
+## Documentation
+
+| Guide | For |
+|---|---|
+| [Setting up on Vercel with Google sign-in](docs/setup-vercel-google.md) | Whoever deploys it: database, OAuth client, service account, env vars, cron, first admin |
+| [Hosting, patching and support handover](docs/it-handover.md) | IIT IT: encryption, who hosts, who patches, support period, backups, open decisions |
+| [Google Sheets templates](docs/sheets-templates.md) | Department staff who own the sheets: columns, formats, fixing rejected rows |
+
+## What's in the app
+
+| Page | Who | What |
+|---|---|---|
+| `/` | Everyone signed in | Dashboard: today's sessions, next three weeks of calendar dates, announcements, quick links |
+| `/timetable` | Everyone signed in | Weekly timetable with programme, year and group filters |
+| `/admin/sync` | `system_admin`, `admin_staff` | Connect sheets, run a sync, upload a CSV, see runs and download issues |
+| `/signin` | Public | Google sign-in |
+
 ## Getting started
 
 Requirements: Node 22, Docker (for Postgres).
@@ -15,7 +34,9 @@ npm run db:seed                 # optional: demo data (made-up names)
 npm run dev                     # http://localhost:3000
 ```
 
-Create the Google OAuth client in Google Cloud console (APIs & Services > Credentials, type "Web application") with the redirect URI `http://localhost:3000/api/auth/callback/google`. Add the Vercel preview and production URLs later.
+Create the Google OAuth client in Google Cloud console (APIs & Services > Credentials, type "Web application") with the redirect URI `http://localhost:3000/api/auth/callback/google`. For production, follow [the setup guide](docs/setup-vercel-google.md).
+
+To use the admin pages locally, sign in once and then promote yourself: `update users set role = 'system_admin' where email = 'you@iit.ac.lk';` (with `npm run db:studio` or `psql`).
 
 ## Scripts
 
@@ -36,9 +57,11 @@ src/auth.ts            Auth.js config: Google only, @iit.ac.lk only, role in the
 src/proxy.ts           Redirects signed-out users to /signin
 src/db/schema.ts       Drizzle schema
 src/sync/              Sheets sync: parsers, dataset templates, run engine
+src/app/               Pages: dashboard, timetable, sign-in, admin/sync; API routes for auth, cron and issue downloads
 src/app/admin/sync/    Sync admin page
-src/lib/               Shared server code
+src/lib/               Shared server code (authz, roles, queries, time)
 drizzle/               SQL migrations
+docs/                  Setup, IT handover and Sheets template guides
 ```
 
 ## Data model and audit trail
@@ -59,7 +82,7 @@ During development the department Sheets stay the source of truth. UniPortal cop
 - **Admin page:** `/admin/sync` (system admins and administrative staff). Connect a sheet, run a sync now, upload a CSV in the agreed template, see every run and download its issues list for the sheet owner.
 - **Schedule:** Vercel Cron calls `/api/cron/sync` daily at 06:00 Sri Lanka time (`vercel.json`; the Hobby plan allows one run a day). It needs `CRON_SECRET`.
 - **Google access:** create a service account, put its key in `GOOGLE_SERVICE_ACCOUNT_JSON`, and share each sheet with the service account email as a Viewer. Staff keep editing their sheets as they do now.
-- **Templates:** `src/sync/datasets.ts` lists the columns for each dataset. Headers are matched loosely ("Start Time", "start_time" and "From" all work), and extra columns are ignored.
+- **Templates:** `src/sync/datasets.ts` lists the columns for each dataset. Headers are matched loosely ("Start Time", "start_time" and "From" all work), and extra columns are ignored. [docs/sheets-templates.md](docs/sheets-templates.md) is the staff-facing version; update it when you change a dataset.
 - **Matching:** every row needs a stable ID column (for example `session_id`). Rows are matched on it, never on row numbers.
 - **Bad data:** a missing required column stops the run and saves nothing. A bad row is skipped and listed with its row number, column and the reason; set `SYNC_BAD_ROW_POLICY=fail` to reject the whole run instead. Records that disappear from a sheet are reported, not deleted.
 - **Audit:** every change a sync makes is logged in `audit_log` as `sync:<run id>`.
@@ -69,3 +92,5 @@ During development the department Sheets stay the source of truth. UniPortal cop
 
 - This uses Next.js 16, which differs from older versions (for example `proxy.ts` replaces `middleware.ts`, and Cache Components is on). Read `node_modules/next/dist/docs/` before relying on older patterns.
 - Every new user starts as `student`. Promote the first admin directly in the database until the admin console lands.
+- Departments are not synced. Create them in the database (see the setup guide) before sheets refer to their codes.
+- `npm run db:migrate` reads `DATABASE_URL` from the shell, not `.env.local`. Vercel builds do not run migrations.
