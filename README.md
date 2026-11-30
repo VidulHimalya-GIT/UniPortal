@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# UniPortal
 
-## Getting Started
+IIT student intranet MVP. Next.js (App Router) full-stack app with Postgres, Drizzle ORM and Auth.js (Google sign-in limited to `@iit.ac.lk`).
 
-First, run the development server:
+## Getting started
+
+Requirements: Node 22, Docker (for Postgres).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local      # fill in AUTH_SECRET and the Google OAuth client
+docker compose up -d            # Postgres on localhost:5432
+npm run db:migrate              # apply migrations in ./drizzle
+npm run dev                     # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Create the Google OAuth client in Google Cloud console (APIs & Services > Credentials, type "Web application") with the redirect URI `http://localhost:3000/api/auth/callback/google`. Add the Vercel preview and production URLs later.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Script | What it does |
+|---|---|
+| `npm run dev` | Start the dev server |
+| `npm run build` | Production build |
+| `npm run lint` / `npm run typecheck` / `npm test` | Checks that CI runs on every push and PR |
+| `npm run db:generate` | Create a migration after changing `src/db/schema.ts` |
+| `npm run db:migrate` | Apply migrations |
+| `npm run db:studio` | Browse the database |
 
-## Learn More
+## Layout
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/auth.ts            Auth.js config: Google only, @iit.ac.lk only, role in the session
+src/proxy.ts           Redirects signed-out users to /signin
+src/db/schema.ts       Drizzle schema
+src/lib/               Shared server code
+drizzle/               SQL migrations
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Notes for contributors
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- This uses Next.js 16, which differs from older versions (for example `proxy.ts` replaces `middleware.ts`, and Cache Components is on). Read `node_modules/next/dist/docs/` before relying on older patterns.
+- Every new user starts as `student`. Promote the first admin directly in the database until the admin console lands.
