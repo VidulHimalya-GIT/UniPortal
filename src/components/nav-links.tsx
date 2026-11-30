@@ -54,7 +54,7 @@ export function AppShell({ links, user }: { links: NavLink[]; user: User }) {
         </button>
 
         <Link href="/" className="flex shrink-0 items-center gap-3 lg:w-56">
-          <Image src="/iit-logo.png" alt="" width={34} height={40} priority className="h-10 w-auto" />
+          <Image src="/uniportal-mark.svg" alt="" width={37} height={40} priority unoptimized className="h-10 w-auto" />
           <span className="leading-tight">
             <span className="block font-display text-lg font-bold tracking-tight text-ink">UniPortal</span>
             <span className="hidden text-xs font-medium text-muted sm:block">IIT student intranet</span>
