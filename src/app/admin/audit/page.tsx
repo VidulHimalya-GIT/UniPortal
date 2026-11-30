@@ -87,7 +87,7 @@ async function Audit({ searchParams }: { searchParams: PageProps<"/admin/audit">
                     <td className="pr-3">{r.tableName}</td>
                     <td className="pr-3"><span className={`rounded px-2 py-0.5 text-xs font-medium ${ACTION_STYLE[r.action]}`}>{r.action}</span></td>
                     <td className="pr-3">
-                      {r.actorEmail ?? (r.actorLabel ? <span className="text-slate-600">{r.actorLabel}</span> : <span className="text-slate-400">Unknown</span>)}
+                      {r.actorEmail ?? (r.actorLabel ? <span className="text-slate-600">{r.actorLabel}</span> : <span className="text-slate-600">Unknown</span>)}
                       {r.actorEmail && r.actorLabel && <div className="text-xs text-slate-500">{r.actorLabel}</div>}
                     </td>
                     <td className="pr-3 font-mono text-xs">{r.recordId.slice(0, 8)}</td>

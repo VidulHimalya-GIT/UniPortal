@@ -1,4 +1,5 @@
 import { forbidden, redirect } from "next/navigation";
+import { connection } from "next/server";
 import { auth } from "@/auth";
 import { db, schema as s } from "@/db";
 import type { Role } from "@/db/schema";
@@ -6,6 +7,7 @@ import { eq } from "drizzle-orm";
 
 /** Load the signed-in user from the database (roles can change after sign-in). */
 export async function currentUser() {
+  await connection(); // see site-header.tsx
   const session = await auth();
   const email = session?.user?.email;
   if (!email) return null;

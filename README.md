@@ -23,7 +23,7 @@ Create the Google OAuth client in Google Cloud console (APIs & Services > Creden
 |---|---|
 | `npm run dev` | Start the dev server |
 | `npm run build` | Production build |
-| `npm run lint` / `npm run typecheck` / `npm test` | Checks that CI runs on every push and PR |
+| `npm run lint` / `npm run typecheck` / `npm test` / `npm run test:e2e` | Checks that CI runs on every push and PR |
 | `npm run db:generate` | Create a migration after changing `src/db/schema.ts` |
 | `npm run db:migrate` | Apply migrations |
 | `npm run db:seed` | Load demo programmes, timetable, calendar, documents and announcements |
@@ -64,6 +64,15 @@ During development the department Sheets stay the source of truth. UniPortal cop
 - **Bad data:** a missing required column stops the run and saves nothing. A bad row is skipped and listed with its row number, column and the reason; set `SYNC_BAD_ROW_POLICY=fail` to reject the whole run instead. Records that disappear from a sheet are reported, not deleted.
 - **Audit:** every change a sync makes is logged in `audit_log` as `sync:<run id>`.
 - **Order:** a full sync runs programmes, batches, groups, staff, modules, then timetable, calendar, reps, clubs and documents, so references exist first.
+
+## Tests
+
+| Command | What it covers |
+|---|---|
+| `npm test` | Unit tests, plus integration tests against Postgres when `DATABASE_URL` is set |
+| `npm run build && npm run test:e2e` | Browser tests with Playwright: sign-in redirects, the role checks, timetable filters, search, CSV import, and an axe scan of every page against WCAG 2.1 A and AA (NFR6) |
+
+The end-to-end tests seed demo data and two users into the database in `DATABASE_URL`, then sign in by minting an Auth.js session cookie, so no Google account is needed. Use a throwaway database. Locally, set `PW_CHANNEL=chrome` to use an installed Chrome instead of downloading Chromium. CI runs everything on every pull request.
 
 ## Notes for contributors
 
