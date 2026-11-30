@@ -6,7 +6,12 @@ const url = process.env.DATABASE_URL;
 if (!url) throw new Error("DATABASE_URL is not set. Copy .env.example to .env.local.");
 
 const globalForDb = globalThis as unknown as { pg?: ReturnType<typeof postgres> };
-const client = globalForDb.pg ?? postgres(url, { max: 10 });
+// Pooled connection strings (Neon "-pooler" hosts, PgBouncer) run in transaction mode, which
+// cannot use prepared statements. Serverless functions also keep few connections each.
+const pooled = /-pooler\.|pgbouncer=true/.test(url);
+const client =
+  globalForDb.pg ??
+  postgres(url, { max: process.env.VERCEL ? 5 : 10, prepare: !pooled });
 if (process.env.NODE_ENV !== "production") globalForDb.pg = client;
 
 export const db = drizzle(client, { schema });
