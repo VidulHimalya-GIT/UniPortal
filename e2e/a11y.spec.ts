@@ -2,6 +2,9 @@ import { expect, test } from "@playwright/test";
 import { ADMIN_EMAIL, STUDENT_EMAIL } from "./global-setup";
 import { a11yViolations, signInAs } from "./helpers";
 
+// Axe checks the settled page; entrance motion is covered by the reduced-motion CSS path.
+test.use({ reducedMotion: "reduce" });
+
 const STUDENT_PAGES = ["/", "/timetable", "/timetable?view=day&day=tue", "/modules", "/modules/5COSC022C", "/search?q=algorithms"];
 const ADMIN_PAGES = ["/admin", "/admin/users", "/admin/roles", "/admin/audit", "/admin/sync"];
 

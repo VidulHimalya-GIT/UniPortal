@@ -3,15 +3,18 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { formatCampusTime, listRoleChanges, PAGE_SIZE, ROLE_LABEL } from "@/lib/admin";
 import { requireRole } from "@/lib/authz";
+import { PAGE } from "@/components/page-head";
 import { AdminNav } from "../admin-nav";
 
 export const metadata: Metadata = { title: "Role history" };
 
 export default function RolesPage(props: PageProps<"/admin/roles">) {
   return (
-    <main className="mx-auto max-w-6xl px-4 py-6">
-      <h1 className="text-2xl font-semibold">Role history</h1>
+    <main className={PAGE}>
+      <div className="page-head">
+      <h1>Role history</h1>
       <AdminNav current="/admin/roles" />
+      </div>
       <Suspense fallback={<p className="mt-6 text-muted">Loading…</p>}>
         <History searchParams={props.searchParams} />
       </Suspense>
@@ -31,20 +34,21 @@ async function History({ searchParams }: { searchParams: PageProps<"/admin/roles
     <>
       {userId && rows[0] && (
         <p className="mt-4 text-sm">
-          Showing changes for <strong>{rows[0].userName ?? rows[0].userEmail}</strong>. <Link className="underline" href="/admin/roles">Show everyone</Link>
+          Showing changes for <strong>{rows[0].userName ?? rows[0].userEmail}</strong>. <Link className="link" href="/admin/roles">Show everyone</Link>
         </p>
       )}
       {rows.length === 0 ? (
         <p className="mt-6 text-sm text-muted">No role changes yet.</p>
       ) : (
-        <table className="mt-4 w-full text-left text-sm">
-          <thead className="border-b text-muted">
-            <tr><th className="py-2">When</th><th>Person</th><th>Change</th><th>By</th><th>Reason</th></tr>
+        <div className="panel mt-5 overflow-x-auto" tabIndex={0} role="region" aria-label="Role changes">
+        <table className="data-table">
+          <thead>
+            <tr><th>When</th><th>Person</th><th>Change</th><th>By</th><th>Reason</th></tr>
           </thead>
           <tbody>
             {rows.map((r) => (
-              <tr key={r.id} className="border-b align-top">
-                <td className="py-2 pr-3 whitespace-nowrap">{formatCampusTime(r.changedAt)}</td>
+              <tr key={r.id} className="align-top">
+                <td className="whitespace-nowrap">{formatCampusTime(r.changedAt)}</td>
                 <td className="pr-3"><Link className="underline" href={`/admin/roles?user=${r.userId}`}>{r.userName ?? r.userEmail}</Link></td>
                 <td className="pr-3">{ROLE_LABEL[r.fromRole]} → {ROLE_LABEL[r.toRole]}</td>
                 <td className="pr-3">{r.changedByEmail ?? "System"}</td>
@@ -53,9 +57,10 @@ async function History({ searchParams }: { searchParams: PageProps<"/admin/roles
             ))}
           </tbody>
         </table>
+        </div>
       )}
       {older && (
-        <Link className="mt-4 inline-block text-sm underline" href={`/admin/roles?${new URLSearchParams({ ...(userId ? { user: userId } : {}), before: older })}`}>
+        <Link className="btn-quiet mt-4" href={`/admin/roles?${new URLSearchParams({ ...(userId ? { user: userId } : {}), before: older })}`}>
           Older changes
         </Link>
       )}

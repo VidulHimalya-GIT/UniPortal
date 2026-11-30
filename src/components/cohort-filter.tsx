@@ -18,7 +18,7 @@ export function CohortFilter(props: { programmes: Opt[]; batches: Opt[]; groups:
     router.push(`${path}?${next.toString()}`);
   }
 
-  const sel = "rounded-md border border-line-strong bg-surface px-2 py-1.5 text-sm";
+  const sel = "field mt-1 min-w-24";
   return (
     <div className="flex flex-wrap items-end gap-3">
       <label className="flex flex-col text-xs text-muted">

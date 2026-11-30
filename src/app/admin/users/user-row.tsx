@@ -11,7 +11,7 @@ type Props = {
   isSelf: boolean;
 };
 
-const input = "rounded-md border border-line-strong bg-surface px-2 py-1 text-sm";
+const input = "field py-1";
 
 export function UserRow({ user, roles, departments, isSelf }: Props) {
   const [state, action, pending] = useActionState<SaveState, FormData>(saveUserAccess, {});
@@ -21,11 +21,11 @@ export function UserRow({ user, roles, departments, isSelf }: Props) {
   const roleChanged = role !== user.role;
   const label = (r: Role) => roles.find((x) => x.value === r)?.label ?? r;
   return (
-    <tr className="border-b align-top">
+    <tr className="align-top">
       <td className="py-2 pr-3">
         <div className="font-medium">{user.name ?? "—"}{isSelf && <span className="ml-1 text-xs text-muted">(you)</span>}</div>
         <div className="text-xs text-muted">{user.email}</div>
-        <a className="text-xs underline" href={`/admin/roles?user=${user.id}`}>Role history</a>
+        <a className="link text-xs" href={`/admin/roles?user=${user.id}`}>Role history</a>
       </td>
       <td className="py-2 pr-3">
         <form
@@ -64,14 +64,14 @@ export function UserRow({ user, roles, departments, isSelf }: Props) {
           <div role="group" aria-label={`Confirm role change for ${user.email}`} className="max-w-56 text-xs">
             <p className="mb-1 text-ink">Change {user.name ?? user.email} from {label(user.role)} to {label(role)}?</p>
             <div className="flex gap-2">
-              <button form={formId} disabled={pending} className="rounded-md bg-accent px-3 py-1 text-sm font-medium text-on-accent hover:bg-accent-hover disabled:opacity-50">
+              <button form={formId} disabled={pending} className="btn px-3 py-1">
                 {pending ? "Saving…" : "Confirm"}
               </button>
               <button type="button" onClick={() => setConfirming(false)} className="px-2 py-1 text-sm underline">Cancel</button>
             </div>
           </div>
         ) : (
-          <button form={formId} disabled={pending} className="rounded-md bg-accent px-3 py-1 text-sm font-medium text-on-accent hover:bg-accent-hover disabled:opacity-50">
+          <button form={formId} disabled={pending} className="btn px-3 py-1">
             {pending ? "Saving…" : "Save"}
           </button>
         )}
