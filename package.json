@@ -18,9 +18,11 @@
     "db:seed": "tsx --env-file=.env.local scripts/seed.ts",
     "db:seed:demo": "tsx --env-file-if-exists=.env.local scripts/seed-demo.ts",
     "test:e2e": "playwright test",
-    "vercel-build": "node scripts/vercel-build.mjs"
+    "vercel-build": "node scripts/vercel-build.mjs",
+    "db:seed:features": "tsx --env-file-if-exists=.env.local scripts/seed-features.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
     "@auth/drizzle-adapter": "^1.11.3",
     "drizzle-orm": "^0.45.4",
     "google-auth-library": "^11.3.4",

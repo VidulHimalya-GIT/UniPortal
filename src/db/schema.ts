@@ -437,3 +437,64 @@ export const syncRuns = pgTable(
   },
   (t) => [index("sync_runs_started_idx").on(t.startedAt)],
 );
+
+// ---------- smart day planner and notice digest ----------
+
+/** A student's own one-off plans (work shift, club practice, study group), checked against classes for clashes. */
+export const plannerItems = pgTable(
+  "planner_items",
+  {
+    id: id(),
+    userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    title: text("title").notNull(),
+    onDate: date("on_date").notNull(),
+    startTime: time("start_time").notNull(),
+    endTime: time("end_time").notNull(),
+    ...timestamps(),
+  },
+  (t) => [index("planner_items_user_date_idx").on(t.userId, t.onDate)],
+);
+
+export const DIGEST_LANGUAGES = ["en", "si", "ta"] as const;
+export type DigestLanguage = (typeof DIGEST_LANGUAGES)[number];
+export const digestLanguageEnum = pgEnum("digest_language", DIGEST_LANGUAGES);
+export const DIGEST_CHANNELS = ["email", "whatsapp"] as const;
+export type DigestChannel = (typeof DIGEST_CHANNELS)[number];
+export const digestChannelEnum = pgEnum("digest_channel", DIGEST_CHANNELS);
+export const digestStatusEnum = pgEnum("digest_status", ["sent", "failed", "skipped"]);
+
+/** Who gets the daily notice digest, how and in which language. */
+export const digestSubscriptions = pgTable("digest_subscriptions", {
+  userId: uuid("user_id").primaryKey().references(() => users.id, { onDelete: "cascade" }),
+  enabled: boolean("enabled").notNull().default(true),
+  channel: digestChannelEnum("channel").notNull().default("email"),
+  language: digestLanguageEnum("language").notNull().default("en"),
+  /** WhatsApp number in international format, e.g. +94771234567. */
+  phone: text("phone"),
+  ...timestamps(),
+});
+
+/** One row per digest sent (or tried). */
+export const digestDeliveries = pgTable(
+  "digest_deliveries",
+  {
+    id: id(),
+    userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    channel: digestChannelEnum("channel").notNull(),
+    language: digestLanguageEnum("language").notNull(),
+    status: digestStatusEnum("status").notNull(),
+    noticeCount: integer("notice_count").notNull().default(0),
+    summary: text("summary"),
+    error: text("error"),
+    sentAt: timestamp("sent_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("digest_deliveries_user_idx").on(t.userId, t.sentAt)],
+);
+
+/** AI summaries are cached by notice set and language, so a cohort shares one summary. */
+export const digestCache = pgTable("digest_cache", {
+  key: text("key").primaryKey(),
+  language: digestLanguageEnum("language").notNull(),
+  summary: text("summary").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});

@@ -2,7 +2,10 @@ import { expect, test } from "@playwright/test";
 import { ADMIN_EMAIL, STUDENT_EMAIL } from "./global-setup";
 import { a11yViolations, signInAs } from "./helpers";
 
-const STUDENT_PAGES = ["/", "/timetable", "/timetable?view=day&day=tue", "/modules", "/modules/5COSC022C", "/search?q=algorithms"];
+// Axe checks the settled page; entrance motion is covered by the reduced-motion CSS path.
+test.use({ reducedMotion: "reduce" });
+
+const STUDENT_PAGES = ["/", "/timetable", "/timetable?view=day&day=tue", "/modules", "/modules/5COSC022C", "/search?q=algorithms", "/planner", "/digest", "/digest?lang=si&range=week"];
 const ADMIN_PAGES = ["/admin", "/admin/users", "/admin/roles", "/admin/audit", "/admin/sync"];
 
 test("sign-in page meets WCAG 2.1 AA", async ({ page }) => {
@@ -28,3 +31,11 @@ for (const path of ADMIN_PAGES) {
     expect(await a11yViolations(page)).toEqual([]);
   });
 }
+
+test("Ask UniPortal panel meets WCAG 2.1 AA when open", async ({ page, context }) => {
+  await signInAs(context, STUDENT_EMAIL, "student");
+  await page.goto("/");
+  await page.getByRole("button", { name: "Ask UniPortal" }).click();
+  await expect(page.getByRole("dialog", { name: "Ask UniPortal" })).toBeVisible();
+  expect(await a11yViolations(page)).toEqual([]);
+});

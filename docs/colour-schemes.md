@@ -2,6 +2,8 @@
 
 Every colour in UniPortal reads from the variables in the `:root` block at the top of `src/app/globals.css`. To switch scheme, replace the first block of variables (canvas to on-accent) with one below. The status colours (danger, success, warn, info) stay the same in every scheme so "Cancelled", "Pinned" and sync results keep their meaning, and no scheme uses red or amber as its accent for the same reason.
 
+The app shell (dark sidebar and date panel) also reads `--night` to `--highlight` from that block. Those are neutrals plus a light accent tint for text on the dark panels; when you swap schemes, retint `--highlight` from the new accent and keep it at 7:1 or better on `--night`.
+
 Each scheme was rendered on the sign-in, dashboard and timetable pages and passed the same axe WCAG 2.1 A/AA rules CI runs. Minimum ratios: body and muted text 5.6:1 or better on every background, white on the accent 5.3:1 or better, input borders 3:1 or better.
 
 ## Harbour: navy on cool grey. Formal and calm, the safest fit for a university.

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ROLES, type Role } from "@/db/schema";
 import { formatCampusTime, listDepartments, listUsers, ROLE_HELP, ROLE_LABEL } from "@/lib/admin";
 import { requireRole } from "@/lib/authz";
+import { PAGE } from "@/components/page-head";
 import { AdminNav } from "../admin-nav";
 import { UserRow } from "./user-row";
 
@@ -10,12 +11,14 @@ export const metadata: Metadata = { title: "Users and roles" };
 
 export default function UsersPage(props: PageProps<"/admin/users">) {
   return (
-    <main className="mx-auto max-w-6xl px-4 py-6">
-      <h1 className="text-2xl font-semibold">Users and roles</h1>
+    <main className={PAGE}>
+      <div className="page-head">
+      <h1>Users and roles</h1>
       <AdminNav current="/admin/users" />
-      <p className="mt-3 text-sm text-muted">
+      <p className="mt-3 max-w-3xl text-sm text-muted">
         People appear here after they first sign in. Role changes need a reason and a confirmation, and are logged; at least one system admin must remain.
       </p>
+      </div>
       <Suspense fallback={<p className="mt-6 text-muted">Loading users…</p>}>
         <Users searchParams={props.searchParams} />
       </Suspense>
@@ -23,7 +26,7 @@ export default function UsersPage(props: PageProps<"/admin/users">) {
   );
 }
 
-const input = "rounded-md border border-line-strong bg-surface px-2 py-1.5 text-sm";
+const input = "field";
 
 async function Users({ searchParams }: { searchParams: PageProps<"/admin/users">["searchParams"] }) {
   const sp = await searchParams;
@@ -35,7 +38,7 @@ async function Users({ searchParams }: { searchParams: PageProps<"/admin/users">
 
   return (
     <>
-      <form className="mt-4 flex flex-wrap items-end gap-2" role="search">
+      <form className="panel mt-5 flex flex-wrap items-end gap-3 p-4" role="search">
         <div>
           <label htmlFor="q" className="block text-xs text-muted">Name or email</label>
           <input id="q" name="q" defaultValue={q} className={input} />
@@ -47,16 +50,16 @@ async function Users({ searchParams }: { searchParams: PageProps<"/admin/users">
             {roles.map((r) => <option key={r.value} value={r.value}>{r.label}</option>)}
           </select>
         </div>
-        <button className="rounded-md border border-line-strong bg-surface px-3 py-1.5 text-sm">Filter</button>
+        <button className="btn-quiet">Filter</button>
       </form>
 
       {users.length === 0 ? (
         <p className="mt-6 text-sm text-muted">No one matches those filters.</p>
       ) : (
-        <div className="mt-4 overflow-x-auto">
-          <table className="w-full text-left text-sm">
-            <thead className="border-b text-muted">
-              <tr><th className="py-2">Person</th><th>Role</th><th>Department</th><th>Reason</th><th>Last sign-in</th><th><span className="sr-only">Save</span></th></tr>
+        <div className="panel mt-5 overflow-x-auto" tabIndex={0} role="region" aria-label="People">
+          <table className="data-table">
+            <thead>
+              <tr><th>Person</th><th>Role</th><th>Department</th><th>Reason</th><th>Last sign-in</th><th><span className="sr-only">Save</span></th></tr>
             </thead>
             <tbody>
               {users.map((u) => (
@@ -70,7 +73,7 @@ async function Users({ searchParams }: { searchParams: PageProps<"/admin/users">
               ))}
             </tbody>
           </table>
-          {users.length === 200 && <p className="mt-2 text-xs text-muted">Showing the first 200. Search to narrow the list.</p>}
+          {users.length === 200 && <p className="px-3 py-2 text-xs text-muted">Showing the first 200. Search to narrow the list.</p>}
         </div>
       )}
     </>
