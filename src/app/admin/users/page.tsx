@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { ROLES, type Role } from "@/db/schema";
-import { formatCampusTime, listDepartments, listUsers, ROLE_LABEL } from "@/lib/admin";
+import { formatCampusTime, listDepartments, listUsers, ROLE_HELP, ROLE_LABEL } from "@/lib/admin";
 import { requireRole } from "@/lib/authz";
 import { AdminNav } from "../admin-nav";
 import { UserRow } from "./user-row";
@@ -31,7 +31,7 @@ async function Users({ searchParams }: { searchParams: PageProps<"/admin/users">
   const q = typeof sp.q === "string" ? sp.q.trim() : "";
   const role = typeof sp.role === "string" && (ROLES as readonly string[]).includes(sp.role) ? (sp.role as Role) : undefined;
   const [users, departments] = await Promise.all([listUsers({ q: q || undefined, role }), listDepartments()]);
-  const roles = ROLES.map((r) => ({ value: r, label: ROLE_LABEL[r] }));
+  const roles = ROLES.map((r) => ({ value: r, label: ROLE_LABEL[r], help: ROLE_HELP[r] }));
 
   return (
     <>

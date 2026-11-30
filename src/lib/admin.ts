@@ -19,6 +19,16 @@ export const ROLE_LABEL: Record<Role, string> = {
   system_admin: "System admin",
 };
 
+/** One line per role for the users page; keep in step with requireRole() and canSee(). */
+export const ROLE_HELP: Record<Role, string> = {
+  student: "Dashboard, timetable, modules and search. Sees notices meant for students.",
+  lecturer: "Same pages as a student. Sees notices meant for lecturers.",
+  batch_rep: "Same pages as a student. Sees notices meant for batch reps.",
+  content_manager: "Sees every notice and the Admin page, with no admin tools yet.",
+  admin_staff: "Sees every notice. Runs Sheets sync and CSV uploads.",
+  system_admin: "Everything, including users and roles, the audit log and connecting sheets.",
+};
+
 export const PAGE_SIZE = 50;
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;

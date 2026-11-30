@@ -97,7 +97,8 @@ async function SyncAdmin() {
       <section className="mt-10" aria-labelledby="upload-h">
         <h2 id="upload-h" className="text-lg font-semibold">Upload a spreadsheet</h2>
         <p className="mt-1 text-sm text-muted">
-          Export the sheet as CSV using the agreed template. <Link className="underline" href="#templates">See the columns for each dataset.</Link>
+          CSV files only, exported from the agreed template. Rows are matched by their ID column, so uploading the same file again updates those rows
+          instead of adding copies. <Link className="underline" href="#templates">See the columns for each dataset.</Link>
         </p>
         <form action={uploadTemplate} className="mt-3 flex flex-wrap items-center gap-2">
           <label className="sr-only" htmlFor="up-dataset">Dataset to import</label>
