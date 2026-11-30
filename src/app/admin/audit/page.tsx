@@ -56,19 +56,20 @@ async function Audit({ searchParams }: { searchParams: PageProps<"/admin/audit">
         </div>
         <div>
           <label htmlFor="user" className="block text-xs text-muted">Changed by (email, name or process)</label>
-          <input id="user" name="user" defaultValue={filter.user ?? ""} placeholder="e.g. nimal or sync:" className={input} />
+          <input id="user" name="user" aria-describedby="user-help" defaultValue={filter.user ?? ""} placeholder="e.g. nimal or sync:" className={input} />
         </div>
         <div>
-          <label htmlFor="from" className="block text-xs text-muted">From</label>
+          <label htmlFor="from" className="block text-xs text-muted">From (campus time)</label>
           <input id="from" name="from" type="date" defaultValue={filter.from ?? ""} className={input} />
         </div>
         <div>
-          <label htmlFor="to" className="block text-xs text-muted">To</label>
+          <label htmlFor="to" className="block text-xs text-muted">To (campus time)</label>
           <input id="to" name="to" type="date" defaultValue={filter.to ?? ""} className={input} />
         </div>
         <button className="rounded-md bg-accent px-3 py-1.5 text-sm font-medium text-on-accent">Filter</button>
         <Link href="/admin/audit" className="px-2 py-1.5 text-sm underline">Clear</Link>
       </form>
+      <p id="user-help" className="mt-2 text-xs text-muted">&ldquo;Changed by&rdquo; also matches processes, such as sync: for Sheets imports or seed for demo data.</p>
 
       {rows.length === 0 ? (
         <p className="mt-6 text-sm text-muted">No changes match those filters.</p>

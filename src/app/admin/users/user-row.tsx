@@ -6,7 +6,7 @@ import { saveUserAccess, type SaveState } from "./actions";
 
 type Props = {
   user: { id: string; email: string; name: string | null; role: Role; departmentId: string | null; lastSignIn: string | null };
-  roles: { value: Role; label: string }[];
+  roles: { value: Role; label: string; help: string }[];
   departments: { id: string; name: string }[];
   isSelf: boolean;
 };
@@ -42,9 +42,10 @@ export function UserRow({ user, roles, departments, isSelf }: Props) {
           <input type="hidden" name="userId" value={user.id} />
         </form>
         <label className="sr-only" htmlFor={`${formId}-role`}>Role for {user.email}</label>
-        <select id={`${formId}-role`} form={formId} name="role" value={role} onChange={(e) => { setRole(e.target.value as Role); setConfirming(false); }} className={input}>
+        <select id={`${formId}-role`} aria-describedby={`${formId}-role-help`} form={formId} name="role" value={role} onChange={(e) => { setRole(e.target.value as Role); setConfirming(false); }} className={input}>
           {roles.map((r) => <option key={r.value} value={r.value}>{r.label}</option>)}
         </select>
+        <p id={`${formId}-role-help`} className="mt-1 max-w-52 text-xs text-muted">{roles.find((r) => r.value === role)?.help}</p>
       </td>
       <td className="py-2 pr-3">
         <label className="sr-only" htmlFor={`${formId}-dept`}>Department for {user.email}</label>
