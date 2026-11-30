@@ -2,6 +2,8 @@ import { Suspense } from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import type { Role } from "@/db/schema";
+import { Icon } from "@/components/icons";
+import { PAGE, PageHead } from "@/components/page-head";
 import { requireRole, SYNC_ADMIN_ROLES } from "@/lib/authz";
 
 export const metadata: Metadata = { title: "Admin" };
@@ -18,8 +20,8 @@ const TOOLS: { href: string; title: string; body: string; roles: Role[] }[] = [
 
 export default function AdminHome() {
   return (
-    <main className="mx-auto max-w-6xl px-4 py-6">
-      <h1 className="text-2xl font-semibold">Admin</h1>
+    <main className={PAGE}>
+      <PageHead title="Admin">The tools your role can use.</PageHead>
       <Suspense fallback={<p className="mt-6 text-muted">Loading…</p>}>
         <Tools />
       </Suspense>
@@ -34,12 +36,15 @@ async function Tools() {
     return <p className="mt-4 text-muted">There are no admin tools for your role yet. Ask a system admin if you need access.</p>;
   }
   return (
-    <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+    <ul className="stagger mt-5 grid gap-4 sm:grid-cols-2">
       {tools.map((t) => (
         <li key={t.href}>
-          <Link href={t.href} className="block h-full rounded-lg border border-line bg-surface p-4 hover:border-line-strong focus-visible:outline-2">
-            <h2 className="font-semibold">{t.title}</h2>
-            <p className="mt-1 text-sm text-muted">{t.body}</p>
+          <Link href={t.href} className="panel group flex h-full items-start gap-4 p-5 hover:border-accent/40 hover:shadow-[var(--shadow-lift)]">
+            <span className="min-w-0 flex-1">
+              <h2 className="font-display text-xl font-bold group-hover:text-accent">{t.title}</h2>
+              <p className="mt-1 text-sm text-muted">{t.body}</p>
+            </span>
+            <Icon name="chevron" className="mt-1.5 size-4 shrink-0 text-line-strong transition-transform duration-200 group-hover:translate-x-1 group-hover:text-accent motion-reduce:transform-none" />
           </Link>
         </li>
       ))}

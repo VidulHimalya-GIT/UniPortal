@@ -1,8 +1,9 @@
-import Link from "next/link";
 import { connection } from "next/server";
 import { auth } from "@/auth";
-import { signOutAction } from "@/lib/auth-actions";
-import { NavLinks } from "./nav-links";
+import { ROLE_LABEL } from "@/lib/admin";
+import type { Role } from "@/db/schema";
+import type { IconName } from "./icons";
+import { AppShell } from "./nav-links";
 
 const STAFF = ["system_admin", "admin_staff", "content_manager"];
 
@@ -11,24 +12,13 @@ export async function SiteHeader() {
   await connection();
   const session = await auth();
   if (!session?.user) return null;
-  const role = session.user.role ?? "student";
-  const links = [
-    { href: "/", label: "Dashboard" },
-    { href: "/timetable", label: "Timetable" },
-    { href: "/modules", label: "Modules" },
-    { href: "/search", label: "Search" },
-    ...(STAFF.includes(role) ? [{ href: "/admin", label: "Admin" }] : []),
+  const role = (session.user.role ?? "student") as Role;
+  const links: { href: string; label: string; icon: IconName }[] = [
+    { href: "/", label: "Dashboard", icon: "home" },
+    { href: "/timetable", label: "Timetable", icon: "calendar" },
+    { href: "/modules", label: "Modules", icon: "book" },
+    { href: "/search", label: "Search", icon: "search" },
+    ...(STAFF.includes(role) ? [{ href: "/admin", label: "Admin", icon: "shield" as const }] : []),
   ];
-  return (
-    <header className="border-b border-line bg-surface">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
-        <Link href="/" className="text-lg font-semibold">UniPortal</Link>
-        <NavLinks links={links} />
-        <form className="ml-auto" action={signOutAction}>
-          <span className="mr-3 hidden text-sm text-muted sm:inline">{session.user.email}</span>
-          <button className="text-sm text-muted underline">Sign out</button>
-        </form>
-      </div>
-    </header>
-  );
+  return <AppShell links={links} user={{ name: session.user.name ?? null, email: session.user.email ?? "", role: ROLE_LABEL[role] ?? role }} />;
 }

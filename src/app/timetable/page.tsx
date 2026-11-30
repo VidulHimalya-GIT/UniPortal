@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { CohortFilter } from "@/components/cohort-filter";
+import { PAGE, PageHead } from "@/components/page-head";
 import { SessionCard } from "@/components/session-card";
 import { requireRole } from "@/lib/authz";
 import { cohortParams } from "@/lib/cohort-params";
@@ -13,8 +14,8 @@ export const metadata: Metadata = { title: "Timetable" };
 
 export default function TimetablePage(props: PageProps<"/timetable">) {
   return (
-    <main className="mx-auto max-w-6xl px-4 py-6">
-      <h1 className="text-2xl font-semibold">Timetable</h1>
+    <main className={PAGE}>
+      <PageHead title="Timetable">Your week by programme, year and group. Pick a group to see only your classes.</PageHead>
       <Suspense fallback={<p className="mt-6 text-muted">Loading timetable…</p>}>
         <Timetable searchParams={props.searchParams} />
       </Suspense>
@@ -42,11 +43,11 @@ async function Timetable({ searchParams }: { searchParams: PageProps<"/timetable
   for (const s of sessions) byDay.set(s.day, [...(byDay.get(s.day) ?? []), s]);
   const days = WEEK.filter((d) => ["mon", "tue", "wed", "thu", "fri"].includes(d) || byDay.has(d));
   const showGroup = !cohort.groupId;
-  const tab = (active: boolean) => `rounded-md px-3 py-1.5 text-sm ${active ? "bg-accent text-on-accent" : "bg-surface text-ink-soft border border-line-strong"}`;
+  const tab = (active: boolean) => `rounded-lg px-3.5 py-1.5 text-sm font-medium ${active ? "bg-night text-white" : "bg-surface text-ink-soft border border-line-strong hover:border-accent hover:text-accent"}`;
 
   return (
     <>
-      <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
+      <div className="panel mt-5 flex flex-wrap items-end justify-between gap-4 p-4">
         <CohortFilter
           programmes={opts.programmes.map((p) => ({ id: p.id, label: p.name }))}
           batches={opts.batches.map((b) => ({ id: b.id, label: b.name }))}
@@ -60,9 +61,9 @@ async function Timetable({ searchParams }: { searchParams: PageProps<"/timetable
       </div>
 
       {!cohort.batchId ? (
-        <p className="mt-8 rounded-lg border border-dashed border-line-strong bg-surface p-6 text-muted">Choose your programme and year to see the timetable.</p>
+        <p className="mt-6 rounded-xl border border-dashed border-line-strong bg-surface p-6 text-muted">Choose your programme and year to see the timetable.</p>
       ) : sessions.length === 0 ? (
-        <p className="mt-8 rounded-lg border border-dashed border-line-strong bg-surface p-6 text-muted">No sessions are scheduled for this group yet.</p>
+        <p className="mt-6 rounded-xl border border-dashed border-line-strong bg-surface p-6 text-muted">No sessions are scheduled for this group yet.</p>
       ) : view === "day" ? (
         <section className="mt-6" aria-labelledby="day-h">
           <nav aria-label="Days" className="flex flex-wrap gap-2">
@@ -72,18 +73,18 @@ async function Timetable({ searchParams }: { searchParams: PageProps<"/timetable
               </Link>
             ))}
           </nav>
-          <h2 id="day-h" className="mt-4 text-lg font-semibold">{DAY_LABEL[day]}</h2>
-          <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <h2 id="day-h" className="panel-title mt-5">{DAY_LABEL[day]}</h2>
+          <div className="stagger mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {(byDay.get(day) ?? []).map((s) => <SessionCard key={s.id} s={s} showGroup={showGroup} />)}
             {!byDay.get(day) && <p className="text-muted">No classes.</p>}
           </div>
         </section>
       ) : (
-        <div className="mt-6 grid gap-4 md:grid-cols-5">
+        <div className="stagger mt-6 grid gap-3 md:grid-cols-5">
           {days.map((d) => (
-            <section key={d} aria-labelledby={`h-${d}`} className={d === now.day ? "rounded-lg bg-accent-soft p-2 ring-1 ring-accent" : "p-2"}>
-              <h2 id={`h-${d}`} className="text-sm font-semibold text-ink-soft">
-                {DAY_LABEL[d]} {d === now.day && <span className="ml-2 text-sm font-normal text-accent">today</span>}
+            <section key={d} aria-labelledby={`h-${d}`} className={`rounded-xl p-2 ${d === now.day ? "bg-sunken" : ""}`}>
+              <h2 id={`h-${d}`} className="flex items-center gap-2 px-1 py-1 text-sm font-semibold text-ink-soft">
+                {DAY_LABEL[d]} {d === now.day && <span className="rounded bg-night px-1.5 py-0.5 text-xs font-semibold text-white">Today</span>}
               </h2>
               <div className="mt-2 space-y-2">
                 {(byDay.get(d) ?? []).map((s) => <SessionCard key={s.id} s={s} showGroup={showGroup} />)}
