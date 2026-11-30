@@ -2,6 +2,17 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
   "buildCommand": "npm run vercel-build",
-  "regions": ["sin1"],
-  "crons": [{ "path": "/api/cron/sync", "schedule": "30 0 * * *" }]
+  "regions": [
+    "sin1"
+  ],
+  "crons": [
+    {
+      "path": "/api/cron/sync",
+      "schedule": "30 0 * * *"
+    },
+    {
+      "path": "/api/cron/digest",
+      "schedule": "30 12 * * *"
+    }
+  ]
 }

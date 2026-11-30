@@ -22,7 +22,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Suspense fallback={<div className="h-[4.5rem] border-b border-line bg-surface" />}>
           <SiteHeader />
         </Suspense>
-        <div id="main" className="flex flex-1 flex-col">{children}</div>
+        <div id="main" className="flex flex-1 flex-col pb-16">{children}</div>
       </body>
     </html>
   );

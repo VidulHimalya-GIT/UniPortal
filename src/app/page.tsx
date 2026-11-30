@@ -5,6 +5,7 @@ import { PAGE } from "@/components/page-head";
 import { SessionCard } from "@/components/session-card";
 import { ROLES } from "@/db/schema";
 import { requireRole } from "@/lib/authz";
+import { planFor } from "@/lib/planner-data";
 import { announcementsFor, calendarFor, cohortFor, quickLinksFor, timetableFor } from "@/lib/queries";
 import { addDays, CAMPUS_TZ, campusNow, formatDate } from "@/lib/time";
 
@@ -46,12 +47,14 @@ async function DashboardContent() {
   const user = await requireRole([...ROLES]);
   const cohort = await cohortFor(user);
   const now = campusNow();
-  const [sessions, upcoming, notices, links] = await Promise.all([
+  const [sessions, upcoming, notices, links, { plan }] = await Promise.all([
     timetableFor(cohort),
     calendarFor(cohort, now.isoDate, addDays(now.isoDate, 21)),
     announcementsFor({ role: user.role, ...cohort }, 8),
     quickLinksFor(user.role),
+    planFor(user.id, cohort, now.isoDate, now.hhmm),
   ]);
+  const nudges = [...plan.nudges.filter((n) => n.tone === "warn"), ...plan.nudges.filter((n) => n.tone !== "warn")].slice(0, 2);
   const today = sessions.filter((s) => s.day === now.day);
   const first = user.name?.split(" ")[0];
 
@@ -73,6 +76,22 @@ async function DashboardContent() {
           </p>
         </div>
       </div>
+
+      {nudges.length > 0 && (
+        <section aria-labelledby="plan-strip-h" className="panel mt-5 flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:gap-5 sm:px-5">
+          <h2 id="plan-strip-h" className="flex shrink-0 items-center gap-2 text-sm font-bold">
+            <Icon name="planner" className="size-4 text-accent" /> Your day
+          </h2>
+          <ul className="grid min-w-0 flex-1 gap-1.5 text-sm">
+            {nudges.map((n, i) => (
+              <li key={i} className={n.tone === "warn" ? "font-medium text-warn" : "text-ink-soft"}>
+                {n.tone === "warn" && <span className="sr-only">Heads up: </span>}{n.text}
+              </li>
+            ))}
+          </ul>
+          <Link href="/planner" className="link shrink-0 text-sm">Open day planner</Link>
+        </section>
+      )}
 
       <div className="mt-6 grid gap-5 sm:mt-7 lg:grid-cols-[minmax(0,1.6fr)_minmax(18rem,1fr)]">
         <div className="grid content-start gap-5">
