@@ -4,7 +4,7 @@ Every colour in UniPortal reads from the variables in the `:root` block at the t
 
 Each scheme was rendered on the sign-in, dashboard and timetable pages and passed the same axe WCAG 2.1 A/AA rules CI runs. Minimum ratios: body and muted text 5.6:1 or better on every background, white on the accent 5.3:1 or better, input borders 3:1 or better.
 
-## Harbour (shipped): navy on cool grey. Formal and calm, the safest fit for a university.
+## Harbour: navy on cool grey. Formal and calm, the safest fit for a university.
 
 ```css
 :root {
@@ -61,7 +61,7 @@ Each scheme was rendered on the sign-in, dashboard and timetable pages and passe
 }
 ```
 
-## Graphite: cobalt on neutral grey. The most neutral; lets content and status colours carry the page.
+## Graphite (shipped): cobalt on neutral grey. The most neutral; lets content and status colours carry the page.
 
 ```css
 :root {
