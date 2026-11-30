@@ -10,6 +10,12 @@ const PATHS = {
   external: "M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5",
   chevron: "M9 6l6 6-6 6",
   arrowLeft: "M15 6l-6 6 6 6",
+  planner: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 14h3M8 17h6",
+  chat: "M4 5h16v11H9l-5 4zM8 9h8M8 12h5",
+  mail: "M3 6h18v12H3zM3 7l9 6 9-6",
+  send: "M4 12 20 4l-6 16-3-7zM11 13l9-9",
+  sparkle: "M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6",
+  trash: "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3",
   signout: "M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 8l-4 4 4 4M6 12h10",
 } as const;
 

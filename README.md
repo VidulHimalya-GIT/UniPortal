@@ -19,6 +19,9 @@ Students sign in with their IIT Google account and see their day: today's classe
 | `/` | Everyone signed in | Dashboard: today's sessions, next three weeks of calendar dates, announcements, quick links |
 | `/timetable` | Everyone signed in | Weekly timetable with programme, year and group filters |
 | `/modules`, `/modules/<code>` | Everyone signed in | Module cards for a batch, and each module's leader, credits, assessment weighting, handbook and delivery plan |
+| `/planner` | Everyone signed in | Smart day planner: classes, own plans, study slots for upcoming deadlines, clash warnings |
+| `/digest` | Everyone signed in | Notice digest: AI summary of the day's notices in English, Sinhala or Tamil, by email or WhatsApp |
+| Ask UniPortal | Everyone signed in | Chat panel on every page that answers from the person's own timetable, deadlines and notices (staff also get portal numbers) |
 | `/search` | Everyone signed in | Search across the portal's content |
 | `/admin` | `system_admin`, `admin_staff`, `content_manager` | Admin home: links to the tools each role can use |
 | `/admin/users` | `system_admin` | Change a person's role or department, with a logged reason |
@@ -54,6 +57,7 @@ To use the admin pages locally, sign in once and then promote yourself: `update 
 | `npm run db:generate` | Create a migration after changing `src/db/schema.ts` |
 | `npm run db:migrate` | Apply migrations |
 | `npm run db:seed` | Load demo programmes, timetable, calendar, documents and announcements |
+| `npm run db:seed:features` | Demo data for the planner, digest and assistant, placed relative to today (run again on a demo morning) |
 | `npm run db:studio` | Browse the database |
 
 ## Layout
@@ -93,6 +97,12 @@ During development the department Sheets stay the source of truth. UniPortal cop
 - **Bad data:** a missing required column stops the run and saves nothing. A bad row is skipped and listed with its row number, column and the reason; set `SYNC_BAD_ROW_POLICY=fail` to reject the whole run instead. Records that disappear from a sheet are reported, not deleted.
 - **Audit:** every change a sync makes is logged in `audit_log` as `sync:<run id>`.
 - **Order:** a full sync runs programmes, batches, groups, staff, modules, then timetable, calendar, reps, clubs and documents, so references exist first.
+
+## AI features and digest delivery
+
+- **Ask UniPortal** (`src/app/api/assistant`, `src/lib/assistant`) and the **digest summary** (`src/lib/digest/summarize.ts`) use the AI provider set by `AI_PROVIDER` (`src/lib/ai.ts`): `gemini` (free Google AI Studio key in `GEMINI_API_KEY`, for testing and demos with demo data only, since the free tier may use prompts for training) or `anthropic` (Claude API, `ANTHROPIC_API_KEY`, model `claude-opus-5-5` by default). The assistant only gets data the person could already see on UniPortal. Without a key the assistant says it is switched off and the digest shows a plain English list.
+- Digest summaries are cached per notice set and language (`digest_cache`), so a whole cohort shares one AI call.
+- **Delivery** is pluggable (`src/lib/digest/channels.ts`): email through Resend (`RESEND_API_KEY`, `DIGEST_FROM_EMAIL`) and WhatsApp through Twilio (`TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_WHATSAPP_FROM`). A channel switches on when its keys are set. Vercel Cron calls `/api/cron/digest` at 6 PM Sri Lanka time. Nothing is ever sent to `demo.iit.ac.lk` accounts.
 
 ## Tests
 
