@@ -87,13 +87,13 @@ export function AppShell({ links, user }: { links: NavLink[]; user: User }) {
         </div>
       </header>
 
-      {open && <div aria-hidden="true" onClick={() => setOpen(false)} className="drawer-backdrop fixed inset-0 z-30 bg-night/50 lg:hidden" />}
+      {open && <div aria-hidden="true" onClick={() => setOpen(false)} className="drawer-backdrop fixed inset-x-0 bottom-0 top-[4.5rem] z-30 bg-night/50 lg:hidden" />}
 
       <aside
         id="app-sidebar"
         ref={navRef}
         data-open={open}
-        className="app-sidebar fixed bottom-0 left-0 top-0 z-40 flex w-64 flex-col bg-night px-4 pb-5 pt-6 text-night-ink shadow-2xl lg:top-[4.5rem] lg:z-20 lg:shadow-none"
+        className="app-sidebar fixed bottom-0 left-0 top-[4.5rem] z-40 flex w-64 flex-col overflow-y-auto bg-night px-4 pb-5 pt-6 text-night-ink shadow-2xl lg:z-20 lg:shadow-none"
       >
         <nav aria-label="Main">
           <ul className="grid gap-1.5">
