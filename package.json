@@ -16,6 +16,7 @@
     "db:migrate": "drizzle-kit migrate",
     "db:studio": "drizzle-kit studio",
     "db:seed": "tsx --env-file=.env.local scripts/seed.ts",
+    "db:seed:demo": "tsx --env-file-if-exists=.env.local scripts/seed-demo.ts",
     "test:e2e": "playwright test",
     "vercel-build": "node scripts/vercel-build.mjs"
   },
