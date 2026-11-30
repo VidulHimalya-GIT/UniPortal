@@ -100,7 +100,7 @@ async function SyncAdmin() {
           Export the sheet as CSV using the agreed template. <Link className="underline" href="#templates">See the columns for each dataset.</Link>
         </p>
         <form action={uploadTemplate} className="mt-3 flex flex-wrap items-center gap-2">
-          <label className="sr-only" htmlFor="up-dataset">Dataset</label>
+          <label className="sr-only" htmlFor="up-dataset">Dataset to import</label>
           <select id="up-dataset" name="dataset" className={input} required>
             {DATASETS.map((d) => <option key={d} value={d}>{DATASET_DEFS[d].label}</option>)}
           </select>

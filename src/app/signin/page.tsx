@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { signIn } from "@/auth";
+import { signInWithGoogle } from "@/lib/auth-actions";
 
 type Search = Promise<{ error?: string; callbackUrl?: string }>;
 
@@ -23,13 +23,8 @@ async function SignInCard({ searchParams }: { searchParams: Search }) {
             Only @iit.ac.lk accounts can sign in. Try again with your IIT account.
           </p>
         )}
-        <form
-          className="mt-6"
-          action={async () => {
-            "use server";
-            await signIn("google", { redirectTo: callbackUrl ?? "/" });
-          }}
-        >
+        <form className="mt-6" action={signInWithGoogle}>
+          <input type="hidden" name="callbackUrl" value={pathOnly(callbackUrl)} />
           <button
             type="submit"
             className="w-full rounded-md bg-slate-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2"
@@ -40,4 +35,15 @@ async function SignInCard({ searchParams }: { searchParams: Search }) {
       </div>
     </main>
   );
+}
+
+/** Keep only the path of the callback URL, so sign-in can never redirect off-site. */
+function pathOnly(url: string | undefined) {
+  if (!url) return "/";
+  try {
+    const u = new URL(url, "http://x");
+    return u.pathname + u.search;
+  } catch {
+    return "/";
+  }
 }
