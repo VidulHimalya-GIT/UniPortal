@@ -1,6 +1,6 @@
 /** End-to-end import tests against Postgres. Skipped without DATABASE_URL. */
-import { describe, expect, it } from "vitest";
-import { eq } from "drizzle-orm";
+import { afterAll, describe, expect, it } from "vitest";
+import { eq, like } from "drizzle-orm";
 
 const hasDb = !!process.env.DATABASE_URL;
 
@@ -8,6 +8,13 @@ describe.skipIf(!hasDb)("runImport", async () => {
   const { db, schema: s } = await import("@/db");
   const { runImport } = await import("../run");
   const tag = `T${Date.now()}`;
+
+  afterAll(async () => {
+    // Remove test rows (children first) so the dev database stays clean.
+    await db.delete(s.timetableEntries).where(like(s.timetableEntries.externalId, `${tag}-%`));
+    await db.delete(s.batches).where(like(s.batches.externalId, `${tag}-%`));
+    await db.delete(s.programmes).where(like(s.programmes.externalId, `${tag}-%`));
+  });
 
   it("aborts on a missing required column and writes nothing", async () => {
     const run = await runImport({
