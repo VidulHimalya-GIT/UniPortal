@@ -11,6 +11,7 @@ npm install
 cp .env.example .env.local      # fill in AUTH_SECRET and the Google OAuth client
 docker compose up -d            # Postgres on localhost:5432
 npm run db:migrate              # apply migrations in ./drizzle
+npm run db:seed                 # optional: demo data (made-up names)
 npm run dev                     # http://localhost:3000
 ```
 
@@ -25,6 +26,7 @@ Create the Google OAuth client in Google Cloud console (APIs & Services > Creden
 | `npm run lint` / `npm run typecheck` / `npm test` | Checks that CI runs on every push and PR |
 | `npm run db:generate` | Create a migration after changing `src/db/schema.ts` |
 | `npm run db:migrate` | Apply migrations |
+| `npm run db:seed` | Load demo programmes, timetable, calendar, documents and announcements |
 | `npm run db:studio` | Browse the database |
 
 ## Layout
@@ -36,6 +38,17 @@ src/db/schema.ts       Drizzle schema
 src/lib/               Shared server code
 drizzle/               SQL migrations
 ```
+
+## Data model and audit trail
+
+`src/db/schema.ts` holds every table: departments, users and role changes, staff, programmes, batches, groups, modules, timetable entries, calendar events, batch reps, clubs, documents, announcements, quick links and the audit log.
+
+- Every record that can come from a Google Sheet has an `external_id`, the stable ID the sync matches on. Row numbers are never used.
+- A Postgres trigger writes every insert, update and delete on these tables to `audit_log`, with the before and after values. The log is append-only.
+- Wrap writes in `withActor()` from `src/db/actor.ts` so each change is attributed to a user or to a process such as `sync:<run id>`.
+- Change roles only through `changeUserRole()` in `src/lib/roles.ts`. It logs the change to `role_changes` and refuses to remove the last system admin.
+
+Integration tests in `src/db/__tests__` run when `DATABASE_URL` is set. CI starts Postgres and runs them.
 
 ## Notes for contributors
 

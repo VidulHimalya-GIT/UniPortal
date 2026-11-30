@@ -6,6 +6,17 @@ on:
 jobs:
   check:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: uniportal
+          POSTGRES_PASSWORD: uniportal
+          POSTGRES_DB: uniportal
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U uniportal"
+          --health-interval 5s --health-timeout 5s --health-retries 10
     env:
       DATABASE_URL: postgres://uniportal:uniportal@localhost:5432/uniportal
       AUTH_SECRET: ci-only-secret
@@ -20,5 +31,6 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
+      - run: npm run db:migrate
       - run: npm test
       - run: npm run build
