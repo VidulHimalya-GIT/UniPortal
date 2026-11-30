@@ -20,6 +20,10 @@ Students sign in with their IIT Google account and see their day: today's classe
 | `/timetable` | Everyone signed in | Weekly timetable with programme, year and group filters |
 | `/modules`, `/modules/<code>` | Everyone signed in | Module cards for a batch, and each module's leader, credits, assessment weighting, handbook and delivery plan |
 | `/search` | Everyone signed in | Search across the portal's content |
+| `/admin` | `system_admin`, `admin_staff`, `content_manager` | Admin home: links to the tools each role can use |
+| `/admin/users` | `system_admin` | Change a person's role or department, with a logged reason |
+| `/admin/roles` | `system_admin` | Role change history |
+| `/admin/audit` | `system_admin` | Audit log, filtered by table, person or process, and date |
 | `/admin/sync` | `system_admin`, `admin_staff` | Connect sheets, run a sync, upload a CSV, see runs and download issues |
 | `/signin` | Public | Google sign-in |
 
@@ -93,6 +97,6 @@ During development the department Sheets stay the source of truth. UniPortal cop
 ## Notes for contributors
 
 - This uses Next.js 16, which differs from older versions (for example `proxy.ts` replaces `middleware.ts`, and Cache Components is on). Read `node_modules/next/dist/docs/` before relying on older patterns.
-- Every new user starts as `student`. Promote the first admin directly in the database until the admin console lands.
+- Every new user starts as `student`. Promote the very first system admin in the database once (see above); after that, change roles at `/admin/users`.
 - Departments are not synced. Create them in the database (see the setup guide) before sheets refer to their codes.
 - `npm run db:migrate` reads `DATABASE_URL` from the shell, not `.env.local`. Vercel builds do not run migrations.

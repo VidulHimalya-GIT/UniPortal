@@ -55,7 +55,7 @@ The portal never writes back to Google Sheets, Blackboard, Moodle, the SOC syste
 
 Students' academic records, grades and payment data are **not** stored. Timetables are linked to groups, not to individual students.
 
-**Audit trail.** A Postgres trigger (`drizzle/0001_audit_triggers.sql`) writes every insert, update and delete on the main tables to `audit_log`, with before and after values and who made the change (a user, or a process such as `sync:<run id>`). Every role change is also written to `role_changes` with who made it and why, and the app refuses to remove the last system admin (`src/lib/roles.ts`).
+**Audit trail.** A Postgres trigger (`drizzle/0001_audit_triggers.sql`) writes every insert, update and delete on the main tables to `audit_log`, with before and after values and who made the change (a user, or a process such as `sync:<run id>`). Every role change is also written to `role_changes` with who made it and why, and the app refuses to remove the last system admin (`src/lib/roles.ts`). System admins can read both in the portal at `/admin/roles` and `/admin/audit`, filtered by table, person or process, and date.
 
 ## 3. Who runs the server?
 
@@ -132,6 +132,7 @@ There are two ways to host. **Open:** IIT has not chosen yet.
 
 ## 7. Monitoring
 
+- `/admin/audit` shows every change to the data, and `/admin/roles` every role change, for system admins.
 - `/admin/sync` lists every sync run with start and end time, counts, status (succeeded, partial or failed) and a downloadable issues list. A failed scheduled run shows there the next morning.
 - Vercel (Option A) keeps request and function logs, including errors from the cron job. Self-hosted, the app logs to standard output.
 - **Open:** an uptime check on the home page (any free uptime monitor) with alerts to the team and to IT.

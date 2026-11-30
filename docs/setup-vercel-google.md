@@ -102,7 +102,7 @@ The Hobby plan allows only one cron run a day; Pro allows more if you change the
 update users set role = 'system_admin' where email = 'your.name@iit.ac.lk';
 ```
 
-You can open `/admin/sync` straight away, because admin pages check the role in the database on every request. Sign out and back in to see the Admin link in the header, which reads the role saved at sign-in. After this, change roles only through the app's role functions, which log every change. There is no role-management screen yet, so until the admin console lands, further promotions are done the same way and should be noted down. The available roles are `student`, `lecturer`, `batch_rep`, `content_manager`, `admin_staff` and `system_admin`. `/admin/sync` is open to `system_admin` and `admin_staff`; only `system_admin` can connect or switch off sheets.
+You can open `/admin/sync` straight away, because admin pages check the role in the database on every request. Sign out and back in to see the Admin link in the header, which reads the role saved at sign-in. This SQL step is only for the very first admin. After that, change roles at `/admin/users`, which asks for a reason, logs every change (see `/admin/roles`) and refuses to remove the last system admin. The available roles are `student`, `lecturer`, `batch_rep`, `content_manager`, `admin_staff` and `system_admin`. `/admin/sync` is open to `system_admin` and `admin_staff`; only `system_admin` can connect or switch off sheets, and only `system_admin` can open users and roles, role history and the audit log.
 
 **Add the departments.** Departments are not synced from a sheet. Sheets refer to them by a short code in `department_code`, so create the ones you need:
 
