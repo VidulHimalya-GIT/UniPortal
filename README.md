@@ -57,8 +57,18 @@ To use the admin pages locally, sign in once and then promote yourself: `update 
 | `npm run db:generate` | Create a migration after changing `src/db/schema.ts` |
 | `npm run db:migrate` | Apply migrations |
 | `npm run db:seed` | Load demo programmes, timetable, calendar, documents and announcements |
+| `npm run db:seed:demo` | Fuller demo for showing the portal: 5 programmes, 23 groups with clash-free timetables, 25 staff, 150 made-up users (100 students, 10 per other role), role history, sync history and audit trail. See [Demo data](#demo-data) |
 | `npm run db:seed:features` | Demo data for the planner, digest and assistant, placed relative to today (run again on a demo morning) |
 | `npm run db:studio` | Browse the database |
+
+## Demo data
+
+`npm run db:seed:demo` loads a full demo on top of `db:seed`, so every page has something to show. It is safe to re-run: records are matched on their IDs, emails or titles, and users that already exist are left alone, so role changes you make in the admin panel stick.
+
+- Everyone in it is made up. Their emails end in `@demo.iit.ac.lk`, which is not the sign-in domain, so a real IIT account can never match a demo user or inherit its role, and nobody can sign in as one.
+- The demo connected sheets are paused, so the scheduled sync never tries to read them.
+- It refuses to run against a database that isn't on this machine unless you name the database host: `DATABASE_URL='postgres://...' npm run db:seed:demo -- --remote=<host>`. Only do that for a demo deployment.
+- Integration and end-to-end tests don't use it: they create their own rows.
 
 ## Layout
 

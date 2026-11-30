@@ -22,7 +22,7 @@ Do the steps in this order. Steps 1 to 4 take about 30 minutes.
 
 If you create the database on neon.tech directly instead, add `DATABASE_URL` (the pooled string) and `DATABASE_URL_UNPOOLED` (the direct string) yourself, both ending in `?sslmode=require`.
 
-**Never run `npm run db:seed` against this database.** It loads made-up demo data.
+**Never run `npm run db:seed` against this database once real students use it.** It loads made-up demo data. For a demo deployment, `npm run db:seed:demo` is the supported way to fill it (see the README's "Demo data" section).
 
 ## 3. Create the Google sign-in client
 
