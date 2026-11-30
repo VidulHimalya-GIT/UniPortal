@@ -10,11 +10,9 @@ export default function SignInPage({ searchParams }: { searchParams: Search }) {
   return (
     <main className="no-rise grid min-h-screen lg:grid-cols-2">
       <section className="flex flex-col justify-between gap-12 bg-night p-8 text-white sm:p-12 lg:p-16">
-        <div className="flex w-fit items-center gap-3 rounded-lg bg-white px-3 py-2.5">
-          <Image src="/iit-logo.png" alt="" width={34} height={40} priority className="h-10 w-auto" />
-          <span className="text-xs font-bold leading-tight tracking-[0.06em] text-ink">
-            INFORMATICS<br />INSTITUTE OF<br />TECHNOLOGY
-          </span>
+        <div className="flex w-fit items-center gap-3">
+          <Image src="/uniportal-mark.svg" alt="" width={37} height={40} priority unoptimized className="h-10 w-auto" />
+          <span className="font-display text-xl font-bold tracking-tight text-white">UniPortal</span>
         </div>
         <div className="max-w-2xl">
           <h1 className="font-display text-4xl font-bold leading-[1.1] tracking-[-0.03em] sm:text-5xl lg:text-6xl">
