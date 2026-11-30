@@ -12,7 +12,7 @@ export function NavLinks({ links }: { links: { href: string; label: string }[] }
           const active = l.href === "/" ? path === "/" : path.startsWith(l.href);
           return (
             <li key={l.href}>
-              <Link href={l.href} aria-current={active ? "page" : undefined} className={active ? "font-semibold text-slate-900" : "text-slate-600 hover:text-slate-900"}>
+              <Link href={l.href} aria-current={active ? "page" : undefined} className={active ? "font-semibold text-ink" : "text-muted hover:text-ink"}>
                 {l.label}
               </Link>
             </li>

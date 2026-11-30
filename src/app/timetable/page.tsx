@@ -15,7 +15,7 @@ export default function TimetablePage(props: PageProps<"/timetable">) {
   return (
     <main className="mx-auto max-w-6xl px-4 py-6">
       <h1 className="text-2xl font-semibold">Timetable</h1>
-      <Suspense fallback={<p className="mt-6 text-slate-400">Loading timetable…</p>}>
+      <Suspense fallback={<p className="mt-6 text-muted">Loading timetable…</p>}>
         <Timetable searchParams={props.searchParams} />
       </Suspense>
     </main>
@@ -42,7 +42,7 @@ async function Timetable({ searchParams }: { searchParams: PageProps<"/timetable
   for (const s of sessions) byDay.set(s.day, [...(byDay.get(s.day) ?? []), s]);
   const days = WEEK.filter((d) => ["mon", "tue", "wed", "thu", "fri"].includes(d) || byDay.has(d));
   const showGroup = !cohort.groupId;
-  const tab = (active: boolean) => `rounded-md px-3 py-1.5 text-sm ${active ? "bg-slate-900 text-white" : "bg-white text-slate-700 border border-slate-300"}`;
+  const tab = (active: boolean) => `rounded-md px-3 py-1.5 text-sm ${active ? "bg-accent text-on-accent" : "bg-surface text-ink-soft border border-line-strong"}`;
 
   return (
     <>
@@ -60,9 +60,9 @@ async function Timetable({ searchParams }: { searchParams: PageProps<"/timetable
       </div>
 
       {!cohort.batchId ? (
-        <p className="mt-8 rounded-lg border border-dashed border-slate-300 bg-white p-6 text-slate-600">Choose your programme and year to see the timetable.</p>
+        <p className="mt-8 rounded-lg border border-dashed border-line-strong bg-surface p-6 text-muted">Choose your programme and year to see the timetable.</p>
       ) : sessions.length === 0 ? (
-        <p className="mt-8 rounded-lg border border-dashed border-slate-300 bg-white p-6 text-slate-600">No sessions are scheduled for this group yet.</p>
+        <p className="mt-8 rounded-lg border border-dashed border-line-strong bg-surface p-6 text-muted">No sessions are scheduled for this group yet.</p>
       ) : view === "day" ? (
         <section className="mt-6" aria-labelledby="day-h">
           <nav aria-label="Days" className="flex flex-wrap gap-2">
@@ -75,19 +75,19 @@ async function Timetable({ searchParams }: { searchParams: PageProps<"/timetable
           <h2 id="day-h" className="mt-4 text-lg font-semibold">{DAY_LABEL[day]}</h2>
           <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {(byDay.get(day) ?? []).map((s) => <SessionCard key={s.id} s={s} showGroup={showGroup} />)}
-            {!byDay.get(day) && <p className="text-slate-600">No classes.</p>}
+            {!byDay.get(day) && <p className="text-muted">No classes.</p>}
           </div>
         </section>
       ) : (
         <div className="mt-6 grid gap-4 md:grid-cols-5">
           {days.map((d) => (
-            <section key={d} aria-labelledby={`h-${d}`} className={d === now.day ? "rounded-lg bg-amber-50 p-2 ring-1 ring-amber-200" : "p-2"}>
-              <h2 id={`h-${d}`} className="text-sm font-semibold text-slate-700">
-                {DAY_LABEL[d]} {d === now.day && <span className="font-normal text-amber-800">· today</span>}
+            <section key={d} aria-labelledby={`h-${d}`} className={d === now.day ? "rounded-lg bg-accent-soft p-2 ring-1 ring-accent" : "p-2"}>
+              <h2 id={`h-${d}`} className="text-sm font-semibold text-ink-soft">
+                {DAY_LABEL[d]} {d === now.day && <span className="ml-2 text-sm font-normal text-accent">today</span>}
               </h2>
               <div className="mt-2 space-y-2">
                 {(byDay.get(d) ?? []).map((s) => <SessionCard key={s.id} s={s} showGroup={showGroup} />)}
-                {!byDay.get(d) && <p className="text-sm text-slate-500">No classes</p>}
+                {!byDay.get(d) && <p className="text-sm text-muted">No classes</p>}
               </div>
             </section>
           ))}

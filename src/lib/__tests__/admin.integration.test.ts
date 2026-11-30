@@ -57,6 +57,9 @@ describe.skipIf(!hasDb)("admin console", async () => {
     await expect(
       updateUserAccess({ actorUserId: admin.id, targetUserId: staff.id, role: "lecturer", departmentId: "00000000-0000-0000-0000-000000000000" }),
     ).rejects.toThrow("Department not found.");
+    await expect(updateUserAccess({ actorUserId: admin.id, targetUserId: staff.id, role: "lecturer", reason: "  " })).rejects.toThrow(
+      "Give a reason for the role change.",
+    );
     const [u] = await db.select().from(s.users).where(eq(s.users.id, staff.id));
     expect(u.role).toBe("admin_staff");
   });
