@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { eq } from "drizzle-orm";
 import { db, schema as s } from "@/db";
 import type { DigestLanguage } from "@/db/schema";
-import { AI_FALLBACK, AI_MODEL, ai, aiEnabled, textOf } from "@/lib/ai";
+import { aiEnabled, aiModel, generateText } from "@/lib/ai";
 import { CAMPUS_TZ } from "@/lib/time";
 
 export const LANGUAGE_LABEL: Record<DigestLanguage, { name: string; native: string }> = {
@@ -17,7 +17,7 @@ export type Summary = { text: string; ai: boolean; cached: boolean };
 /** Same notices + same language → same summary, so one cohort shares one AI call. */
 export function digestKey(language: DigestLanguage, notices: DigestNotice[]) {
   const ids = notices.map((n) => `${n.id}@${n.updatedAt.toISOString()}`).sort().join(",");
-  return createHash("sha256").update(`v1|${AI_MODEL}|${language}|${ids}`).digest("hex");
+  return createHash("sha256").update(`v1|${aiModel()}|${language}|${ids}`).digest("hex");
 }
 
 const posted = (d: Date) => d.toLocaleString("en-GB", { timeZone: CAMPUS_TZ, weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
@@ -52,15 +52,10 @@ export async function summarizeNotices(notices: DigestNotice[], language: Digest
     .map((n, i) => `<notice index="${i + 1}" category="${n.category === "sru" ? "Student Relations (SRU)" : "Academic"}" posted="${posted(n.publishedAt)}"${n.pinned ? ' pinned="true"' : ""}>\n<title>${n.title}</title>\n<body>${n.body}</body>\n</notice>`)
     .join("\n");
   try {
-    const msg = await ai().beta.messages.create({
-      model: AI_MODEL,
-      max_tokens: 4000,
-      output_config: { effort: "low" },
+    const text = await generateText({
       system: SYSTEM.replace("{LANG}", `${lang.name} (${lang.native})`),
-      messages: [{ role: "user", content: `Today's notices:\n\n${list}\n\nWrite the digest in ${lang.name}.` }],
-      ...AI_FALLBACK,
+      prompt: `Today's notices:\n\n${list}\n\nWrite the digest in ${lang.name}.`,
     });
-    const text = textOf(msg);
     if (!text) return { text: plainDigest(notices), ai: false, cached: false };
     await db.insert(s.digestCache).values({ key, language, summary: text }).onConflictDoNothing();
     return { text, ai: true, cached: false };

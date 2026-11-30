@@ -100,7 +100,7 @@ During development the department Sheets stay the source of truth. UniPortal cop
 
 ## AI features and digest delivery
 
-- **Ask UniPortal** (`src/app/api/assistant`, `src/lib/assistant`) and the **digest summary** (`src/lib/digest/summarize.ts`) use the Claude API (`ANTHROPIC_API_KEY`, model `claude-opus-5-5` by default). The assistant only gets data the person could already see on UniPortal. Without a key the assistant says it is switched off and the digest shows a plain English list.
+- **Ask UniPortal** (`src/app/api/assistant`, `src/lib/assistant`) and the **digest summary** (`src/lib/digest/summarize.ts`) use the AI provider set by `AI_PROVIDER` (`src/lib/ai.ts`): `gemini` (free Google AI Studio key in `GEMINI_API_KEY`, for testing and demos with demo data only, since the free tier may use prompts for training) or `anthropic` (Claude API, `ANTHROPIC_API_KEY`, model `claude-opus-5-5` by default). The assistant only gets data the person could already see on UniPortal. Without a key the assistant says it is switched off and the digest shows a plain English list.
 - Digest summaries are cached per notice set and language (`digest_cache`), so a whole cohort shares one AI call.
 - **Delivery** is pluggable (`src/lib/digest/channels.ts`): email through Resend (`RESEND_API_KEY`, `DIGEST_FROM_EMAIL`) and WhatsApp through Twilio (`TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_WHATSAPP_FROM`). A channel switches on when its keys are set. Vercel Cron calls `/api/cron/digest` at 6 PM Sri Lanka time. Nothing is ever sent to `demo.iit.ac.lk` accounts.
 

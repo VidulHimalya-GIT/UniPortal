@@ -1,6 +1,5 @@
-import Anthropic from "@anthropic-ai/sdk";
 import { z } from "zod";
-import { AI_FALLBACK, AI_MODEL, ai, aiEnabled } from "@/lib/ai";
+import { AiError, aiEnabled, streamChat } from "@/lib/ai";
 import { assistantContext, nowLine } from "@/lib/assistant/context";
 import { currentUser } from "@/lib/authz";
 
@@ -27,23 +26,21 @@ You answer from the person's own UniPortal data, given below in tags: their time
 export async function POST(req: Request) {
   const user = await currentUser();
   if (!user) return Response.json({ error: "Sign in to use the assistant." }, { status: 401 });
-  if (!aiEnabled()) return Response.json({ error: "The assistant isn't switched on yet. An administrator needs to add the Claude API key (ANTHROPIC_API_KEY)." }, { status: 503 });
+  if (!aiEnabled()) return Response.json({ error: "The assistant isn't switched on yet. An administrator needs to add an AI key (GEMINI_API_KEY or ANTHROPIC_API_KEY)." }, { status: 503 });
 
   const parsed = body.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return Response.json({ error: "Questions can be up to 2,000 characters, and a chat up to 20 messages. Start a new chat to keep going." }, { status: 400 });
 
   const context = await assistantContext(user);
-  const stream = ai().beta.messages.stream({
-    model: AI_MODEL,
-    max_tokens: 4000,
-    output_config: { effort: "low" },
+  const abort = new AbortController();
+  const answer = streamChat({
     system: [
-      { type: "text", text: INSTRUCTIONS },
-      { type: "text", text: `<uniportal_data>\n${context}\n</uniportal_data>`, cache_control: { type: "ephemeral" } },
-      { type: "text", text: nowLine() },
+      { text: INSTRUCTIONS },
+      { text: `<uniportal_data>\n${context}\n</uniportal_data>`, cache: true },
+      { text: nowLine() },
     ],
-    messages: parsed.data.messages as Anthropic.Beta.BetaMessageParam[],
-    ...AI_FALLBACK,
+    turns: parsed.data.messages,
+    signal: abort.signal,
   });
 
   const encoder = new TextEncoder();
@@ -51,25 +48,25 @@ export async function POST(req: Request) {
     async start(controller) {
       let wrote = false;
       try {
-        for await (const event of stream) {
-          if (event.type === "content_block_delta" && event.delta.type === "text_delta") {
-            controller.enqueue(encoder.encode(event.delta.text));
-            wrote = true;
-          }
+        let r = await answer.next();
+        while (!r.done) {
+          controller.enqueue(encoder.encode(r.value));
+          wrote = true;
+          r = await answer.next();
         }
-        const final = await stream.finalMessage();
-        if (final.stop_reason === "refusal") controller.enqueue(encoder.encode(wrote ? "\n\n(I can't continue with that one.)" : "Sorry, I can't help with that one."));
-        else if (final.stop_reason === "max_tokens") controller.enqueue(encoder.encode("…"));
+        if (r.value === "refused") controller.enqueue(encoder.encode(wrote ? "\n\n(I can't continue with that one.)" : "Sorry, I can't help with that one."));
+        else if (r.value === "cut") controller.enqueue(encoder.encode("…"));
       } catch (e) {
+        if (abort.signal.aborted) return;
         console.error("assistant: request failed", e);
-        const msg = e instanceof Anthropic.RateLimitError ? "The assistant is busy right now. Try again in a minute." : "Sorry, something went wrong. Try again in a moment.";
+        const msg = e instanceof AiError && e.busy ? "The assistant is busy right now. Try again in a minute." : "Sorry, something went wrong. Try again in a moment.";
         controller.enqueue(encoder.encode(wrote ? `\n\n${msg}` : msg));
       } finally {
-        controller.close();
+        try { controller.close(); } catch {}
       }
     },
     cancel() {
-      stream.abort();
+      abort.abort();
     },
   });
   return new Response(readable, { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });

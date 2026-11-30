@@ -112,7 +112,7 @@ async function Preview({ user, lang, days }: { user: User; lang: DigestLanguage;
       </div>
       {!summary.ai && (
         <p className="mt-3 text-sm text-muted">
-          {aiEnabled() ? "The AI summary isn't available right now, so this is the plain list." : "AI summaries and translation switch on once an administrator adds the Claude API key. Until then this is the plain list in English."}
+          {aiEnabled() ? "The AI summary isn't available right now, so this is the plain list." : "AI summaries and translation switch on once an administrator adds an AI key. Until then this is the plain list in English."}
         </p>
       )}
       <details className="mt-4 text-sm">
