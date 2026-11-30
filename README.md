@@ -18,6 +18,8 @@ Students sign in with their IIT Google account and see their day: today's classe
 |---|---|---|
 | `/` | Everyone signed in | Dashboard: today's sessions, next three weeks of calendar dates, announcements, quick links |
 | `/timetable` | Everyone signed in | Weekly timetable with programme, year and group filters |
+| `/modules`, `/modules/<code>` | Everyone signed in | Module cards for a batch, and each module's leader, credits, assessment weighting, handbook and delivery plan |
+| `/search` | Everyone signed in | Search across the portal's content |
 | `/admin/sync` | `system_admin`, `admin_staff` | Connect sheets, run a sync, upload a CSV, see runs and download issues |
 | `/signin` | Public | Google sign-in |
 
@@ -57,7 +59,7 @@ src/auth.ts            Auth.js config: Google only, @iit.ac.lk only, role in the
 src/proxy.ts           Redirects signed-out users to /signin
 src/db/schema.ts       Drizzle schema
 src/sync/              Sheets sync: parsers, dataset templates, run engine
-src/app/               Pages: dashboard, timetable, sign-in, admin/sync; API routes for auth, cron and issue downloads
+src/app/               Pages: dashboard, timetable, modules, search, sign-in, admin/sync; API routes for auth, cron and issue downloads
 src/app/admin/sync/    Sync admin page
 src/lib/               Shared server code (authz, roles, queries, time)
 drizzle/               SQL migrations
