@@ -13,11 +13,13 @@ export async function generateMetadata(props: PageProps<"/modules/[code]">) {
 
 export default function ModulePage(props: PageProps<"/modules/[code]">) {
   return (
-    <main className="mx-auto max-w-4xl px-4 py-6">
+    <main className="mx-auto max-w-6xl px-4 py-6">
+      <div className="max-w-4xl">
       <Link href="/modules" className="text-sm underline">← All modules</Link>
       <Suspense fallback={<p className="mt-6 text-muted">Loading module…</p>}>
         <ModuleDetail params={props.params} />
       </Suspense>
+      </div>
     </main>
   );
 }
@@ -28,6 +30,7 @@ async function ModuleDetail({ params }: { params: PageProps<"/modules/[code]">["
   const data = await moduleByCode(decodeURIComponent(code));
   if (!data) notFound();
   const { module: m, leader, lecturers, sessions, dates } = data;
+  const hasStatus = sessions.some((x) => x.status !== "scheduled");
   return (
     <article className="mt-4">
       <p className="flex gap-x-3 text-sm font-medium text-muted"><span>{m.code}</span>{m.type && <span>{m.type}</span>}</p>
@@ -73,7 +76,7 @@ async function ModuleDetail({ params }: { params: PageProps<"/modules/[code]">["
         <h2 id="classes-h" className="text-lg font-semibold">Weekly classes</h2>
         {sessions.length === 0 ? <p className="mt-2 text-sm text-muted">No classes scheduled.</p> : (
           <table className="mt-2 w-full text-left text-sm">
-            <thead className="border-b text-muted"><tr><th className="py-1">Day</th><th>Time</th><th>Group</th><th>Room</th><th>Type</th><th>Status</th></tr></thead>
+            <thead className="border-b text-muted"><tr><th className="py-1">Day</th><th>Time</th><th>Group</th><th>Room</th><th>Type</th>{hasStatus && <th>Status</th>}</tr></thead>
             <tbody>
               {sessions.map((x) => (
                 <tr key={x.id} className="border-b">
@@ -82,7 +85,7 @@ async function ModuleDetail({ params }: { params: PageProps<"/modules/[code]">["
                   <td>{x.batchName} {x.groupCode}</td>
                   <td>{x.room ?? "—"}</td>
                   <td>{x.sessionType ?? "—"}</td>
-                  <td>{x.status === "scheduled" ? "—" : x.status}</td>
+                  {hasStatus && <td>{x.status === "scheduled" ? "" : x.status}</td>}
                 </tr>
               ))}
             </tbody>

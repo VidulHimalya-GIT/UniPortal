@@ -10,11 +10,13 @@ export const metadata: Metadata = { title: "Search" };
 
 export default function SearchPage(props: PageProps<"/search">) {
   return (
-    <main className="mx-auto max-w-3xl px-4 py-6">
+    <main className="mx-auto max-w-6xl px-4 py-6">
+      <div className="max-w-3xl">
       <h1 className="text-2xl font-semibold">Search</h1>
       <Suspense fallback={<p className="mt-6 text-muted">Searching…</p>}>
         <Results searchParams={props.searchParams} />
       </Suspense>
+      </div>
     </main>
   );
 }

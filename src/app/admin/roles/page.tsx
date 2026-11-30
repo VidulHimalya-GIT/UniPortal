@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Role history" };
 
 export default function RolesPage(props: PageProps<"/admin/roles">) {
   return (
-    <main className="mx-auto max-w-5xl p-6">
+    <main className="mx-auto max-w-6xl px-4 py-6">
       <h1 className="text-2xl font-semibold">Role history</h1>
       <AdminNav current="/admin/roles" />
       <Suspense fallback={<p className="mt-6 text-muted">Loading…</p>}>

@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Users and roles" };
 
 export default function UsersPage(props: PageProps<"/admin/users">) {
   return (
-    <main className="mx-auto max-w-6xl p-6">
+    <main className="mx-auto max-w-6xl px-4 py-6">
       <h1 className="text-2xl font-semibold">Users and roles</h1>
       <AdminNav current="/admin/users" />
       <p className="mt-3 text-sm text-muted">

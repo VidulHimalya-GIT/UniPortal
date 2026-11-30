@@ -18,7 +18,7 @@ const TOOLS: { href: string; title: string; body: string; roles: Role[] }[] = [
 
 export default function AdminHome() {
   return (
-    <main className="mx-auto max-w-5xl p-6">
+    <main className="mx-auto max-w-6xl px-4 py-6">
       <h1 className="text-2xl font-semibold">Admin</h1>
       <Suspense fallback={<p className="mt-6 text-muted">Loading…</p>}>
         <Tools />

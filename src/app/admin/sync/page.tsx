@@ -9,7 +9,7 @@ import { addSource, runSourceNow, toggleSource, uploadTemplate } from "./actions
 
 export default function SyncAdminPage() {
   return (
-    <main className="mx-auto max-w-5xl p-6">
+    <main className="mx-auto max-w-6xl px-4 py-6">
       <h1 className="text-2xl font-semibold">Google Sheets sync</h1>
       <p className="mt-1 text-sm text-muted">
         Sheets stay the source of truth during phase 1. Each run is logged below; rows with problems are skipped and listed so the sheet owner can fix them.
@@ -149,6 +149,8 @@ async function SyncAdmin() {
       <section id="templates" className="mt-10" aria-labelledby="tpl-h">
         <h2 id="tpl-h" className="text-lg font-semibold">Template columns</h2>
         <p className="mt-1 text-sm text-muted">Required columns are in bold. Every row needs a stable ID that never changes; row numbers are not used.</p>
+        <details className="mt-3">
+          <summary className="cursor-pointer text-sm underline">Show the columns for all {DATASETS.length} datasets</summary>
         <dl className="mt-3 grid gap-3 sm:grid-cols-2">
           {DATASETS.map((d) => (
             <div key={d} className="rounded-md border border-line p-3">
@@ -161,6 +163,7 @@ async function SyncAdmin() {
             </div>
           ))}
         </dl>
+        </details>
       </section>
     </>
   );

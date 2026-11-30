@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Audit log" };
 
 export default function AuditPage(props: PageProps<"/admin/audit">) {
   return (
-    <main className="mx-auto max-w-6xl p-6">
+    <main className="mx-auto max-w-6xl px-4 py-6">
       <h1 className="text-2xl font-semibold">Audit log</h1>
       <AdminNav current="/admin/audit" />
       <p className="mt-3 text-sm text-muted">
@@ -76,7 +76,7 @@ async function Audit({ searchParams }: { searchParams: PageProps<"/admin/audit">
         <div className="mt-4 overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead className="border-b text-muted">
-              <tr><th className="py-2">When</th><th>Table</th><th>Action</th><th>By</th><th>Record</th><th>Changes</th></tr>
+              <tr><th className="py-2">When</th><th className="hidden md:table-cell">Table</th><th>Action</th><th>By</th><th className="hidden md:table-cell">Record</th><th>Changes</th></tr>
             </thead>
             <tbody>
               {rows.map((r) => {
@@ -84,13 +84,13 @@ async function Audit({ searchParams }: { searchParams: PageProps<"/admin/audit">
                 return (
                   <tr key={r.id} className="border-b align-top">
                     <td className="py-2 pr-3 whitespace-nowrap">{formatCampusTime(r.at)}</td>
-                    <td className="pr-3">{r.tableName}</td>
+                    <td className="hidden pr-3 md:table-cell">{r.tableName}</td>
                     <td className="pr-3"><span className={`rounded px-2 py-0.5 text-xs font-medium ${ACTION_STYLE[r.action]}`}>{r.action}</span></td>
-                    <td className="pr-3">
-                      {r.actorEmail ?? (r.actorLabel ? <span className="text-muted">{r.actorLabel}</span> : <span className="text-muted">Unknown</span>)}
+                    <td className="pr-3 [overflow-wrap:anywhere]">
+                      {r.actorEmail ?? (r.actorLabel ? <span className="text-muted">{r.actorLabel}</span> : <span className="text-muted">No actor recorded</span>)}
                       {r.actorEmail && r.actorLabel && <div className="text-xs text-muted">{r.actorLabel}</div>}
                     </td>
-                    <td className="pr-3 font-mono text-xs">{r.recordId.slice(0, 8)}</td>
+                    <td className="hidden pr-3 font-mono text-xs md:table-cell">{r.recordId.slice(0, 8)}</td>
                     <td>
                       {diff.length === 0 ? "—" : (
                         <details>
