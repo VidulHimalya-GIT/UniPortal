@@ -76,6 +76,11 @@ export async function updateUserAccess(opts: {
     if (!dept) throw new RoleChangeError("Department not found.");
   }
 
+  if (opts.role && !opts.reason?.trim()) {
+    const [target] = await db.select({ role: s.users.role }).from(s.users).where(eq(s.users.id, opts.targetUserId));
+    if (target && target.role !== opts.role) throw new RoleChangeError("Give a reason for the role change.");
+  }
+
   // Role first: it is the change most likely to be refused (last admin), so nothing is half-applied.
   if (opts.role) {
     await changeUserRole({ actorUserId: opts.actorUserId, targetUserId: opts.targetUserId, newRole: opts.role, reason: opts.reason });

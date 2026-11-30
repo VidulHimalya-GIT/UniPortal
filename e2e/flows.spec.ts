@@ -76,4 +76,19 @@ test.describe("admin", () => {
     await expect(run).toContainText("Row 3, member_count");
     await expect(run).toContainText("Row 3, signup_url");
   });
+
+  test("a role change needs a reason and asks to confirm before saving", async ({ page }) => {
+    await page.goto("/admin/users");
+    await page.getByLabel(`Role for ${STUDENT_EMAIL}`).selectOption("lecturer");
+    const reason = page.getByLabel(`Reason for change`, { exact: true }).and(page.locator("[required]"));
+    await expect(reason).toHaveCount(1);
+    await reason.fill("Testing the confirm step");
+    const row = page.getByRole("row").filter({ hasText: STUDENT_EMAIL });
+    await row.getByRole("button", { name: "Save" }).click();
+    const confirm = page.getByRole("group", { name: `Confirm role change for ${STUDENT_EMAIL}` });
+    await expect(confirm).toContainText("to Lecturer?");
+    await confirm.getByRole("button", { name: "Cancel" }).click();
+    await expect(confirm).toHaveCount(0);
+    await expect(row.getByRole("button", { name: "Save" })).toBeVisible();
+  });
 });

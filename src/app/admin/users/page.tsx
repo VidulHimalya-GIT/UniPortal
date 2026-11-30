@@ -14,7 +14,7 @@ export default function UsersPage(props: PageProps<"/admin/users">) {
       <h1 className="text-2xl font-semibold">Users and roles</h1>
       <AdminNav current="/admin/users" />
       <p className="mt-3 text-sm text-muted">
-        People appear here after they first sign in. Role changes are logged with your reason; at least one system admin must remain.
+        People appear here after they first sign in. Role changes need a reason and a confirmation, and are logged; at least one system admin must remain.
       </p>
       <Suspense fallback={<p className="mt-6 text-muted">Loading users…</p>}>
         <Users searchParams={props.searchParams} />
