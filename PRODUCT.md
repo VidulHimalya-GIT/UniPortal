@@ -36,12 +36,12 @@ It is IIT's own intranet: personalised by programme, year and group, signed in w
 
 ## Brand Commitments
 
-- The old IIT intranet prototype (`D:\Codex\iit-landing\site`, served at uniportal.live) is the layout and UX guide: IIT logo, dark sidebar shell, serif headings. Colours stay on the Graphite scheme Vidul chose (`docs/colour-schemes.md`), not the intranet red, because UniPortal is a separate system. (Vidul, 2026-11-30.)
+- The old IIT intranet prototype (`D:\Codex\iit-landing\site`, served at uniportal.live) is the layout and UX guide: dark sidebar shell, serif headings. Colours stay on the Graphite scheme Vidul chose (`docs/colour-schemes.md`), not the intranet red, because UniPortal is a separate system. (Vidul, 2026-11-30.)
 - Plain, direct copy in British English.
 
 ## Evidence on Hand
 
-- IIT logo: `public/iit-logo.png` (copied from the intranet prototype).
+- UniPortal logo (Glow Tunnel): `public/uniportal-mark.svg`, with the favicon in `src/app/icon.svg` and `src/app/apple-icon.png`. It replaces the IIT logo everywhere in the app. (Vidul, 2026-11-30.)
 - Demo data from `scripts/seed.ts` uses made-up names. No real student data, testimonials or usage numbers exist; none may be invented.
 
 ## Product Principles
