@@ -14,11 +14,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${geistSans.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col bg-slate-50 text-slate-900">
-        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:rounded focus:bg-white focus:p-2">
+      <body className="flex min-h-full flex-col bg-canvas text-ink">
+        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:rounded focus:bg-surface focus:p-2">
           Skip to content
         </a>
-        <Suspense fallback={<div className="h-14 border-b border-slate-200 bg-white" />}>
+        <Suspense fallback={<div className="h-14 border-b border-line bg-surface" />}>
           <SiteHeader />
         </Suspense>
         <div id="main" className="flex-1">{children}</div>

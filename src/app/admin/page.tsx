@@ -20,7 +20,7 @@ export default function AdminHome() {
   return (
     <main className="mx-auto max-w-5xl p-6">
       <h1 className="text-2xl font-semibold">Admin</h1>
-      <Suspense fallback={<p className="mt-6 text-slate-400">Loading…</p>}>
+      <Suspense fallback={<p className="mt-6 text-muted">Loading…</p>}>
         <Tools />
       </Suspense>
     </main>
@@ -31,15 +31,15 @@ async function Tools() {
   const user = await requireRole(STAFF_ROLES);
   const tools = TOOLS.filter((t) => t.roles.includes(user.role));
   if (tools.length === 0) {
-    return <p className="mt-4 text-slate-600">There are no admin tools for your role yet. Ask a system admin if you need access.</p>;
+    return <p className="mt-4 text-muted">There are no admin tools for your role yet. Ask a system admin if you need access.</p>;
   }
   return (
     <ul className="mt-6 grid gap-4 sm:grid-cols-2">
       {tools.map((t) => (
         <li key={t.href}>
-          <Link href={t.href} className="block h-full rounded-lg border border-slate-200 bg-white p-4 hover:border-slate-400 focus-visible:outline-2">
+          <Link href={t.href} className="block h-full rounded-lg border border-line bg-surface p-4 hover:border-line-strong focus-visible:outline-2">
             <h2 className="font-semibold">{t.title}</h2>
-            <p className="mt-1 text-sm text-slate-600">{t.body}</p>
+            <p className="mt-1 text-sm text-muted">{t.body}</p>
           </Link>
         </li>
       ))}

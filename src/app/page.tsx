@@ -9,7 +9,7 @@ import { addDays, campusNow, formatDate } from "@/lib/time";
 export default function Dashboard() {
   return (
     <main className="mx-auto max-w-6xl px-4 py-6">
-      <Suspense fallback={<p className="text-slate-400">Loading your day…</p>}>
+      <Suspense fallback={<p className="text-muted">Loading your day…</p>}>
         <DashboardContent />
       </Suspense>
     </main>
@@ -34,12 +34,12 @@ async function DashboardContent() {
   return (
     <>
       <h1 className="text-2xl font-semibold">{first ? `Hello, ${first}` : "Your day"}</h1>
-      <p className="text-sm text-slate-600">{formatDate(now.isoDate, { weekday: "long", day: "numeric", month: "long" })}</p>
+      <p className="text-sm text-muted">{formatDate(now.isoDate, { weekday: "long", day: "numeric", month: "long" })}</p>
 
       {links.length > 0 && (
         <nav aria-label="Quick links" className="mt-4 flex flex-wrap gap-2">
           {links.map((l) => (
-            <a key={l.id} href={l.url} target="_blank" rel="noreferrer" className="rounded-full border border-slate-300 bg-white px-3 py-1 text-sm hover:bg-slate-100">
+            <a key={l.id} href={l.url} target="_blank" rel="noreferrer" className="rounded-md border border-line-strong bg-surface px-3 py-1 text-sm hover:bg-sunken">
               {l.label} <span aria-hidden>↗</span><span className="sr-only">(opens in a new tab)</span>
             </a>
           ))}
@@ -53,11 +53,11 @@ async function DashboardContent() {
             <Link href="/timetable" className="text-sm underline">Full timetable</Link>
           </div>
           {!cohort.batchId ? (
-            <p className="mt-3 rounded-lg border border-dashed border-slate-300 bg-white p-4 text-sm text-slate-600">
+            <p className="mt-3 rounded-lg border border-dashed border-line-strong bg-surface p-4 text-sm text-muted">
               Your programme isn&apos;t linked to your account yet. <Link href="/timetable" className="underline">Pick it on the timetable page</Link>.
             </p>
           ) : today.length === 0 ? (
-            <p className="mt-3 rounded-lg bg-white p-4 text-sm text-slate-600">No classes today.</p>
+            <p className="mt-3 rounded-lg bg-surface p-4 text-sm text-muted">No classes today.</p>
           ) : (
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
               {today.map((s) => <SessionCard key={s.id} s={s} showGroup={!cohort.groupId} />)}
@@ -66,16 +66,18 @@ async function DashboardContent() {
 
           <h2 className="mt-8 text-lg font-semibold">Coming up (next 3 weeks)</h2>
           {upcoming.length === 0 ? (
-            <p className="mt-3 text-sm text-slate-600">Nothing scheduled.</p>
+            <p className="mt-3 text-sm text-muted">Nothing scheduled.</p>
           ) : (
-            <ul className="mt-3 divide-y divide-slate-200 rounded-lg border border-slate-200 bg-white">
+            <ul className="mt-3 divide-y divide-line rounded-lg border border-line bg-surface">
               {upcoming.map((e) => (
                 <li key={e.id} className="flex items-start gap-3 p-3">
-                  <span className="w-24 shrink-0 text-sm tabular-nums text-slate-600">{e.startsOn < now.isoDate ? "Now" : formatDate(e.startsOn)}</span>
+                  <span className="w-24 shrink-0 text-sm tabular-nums text-muted">{e.startsOn < now.isoDate ? "Now" : formatDate(e.startsOn)}</span>
                   <div>
                     <p className="font-medium">{e.title}</p>
-                    <p className="text-xs text-slate-600">
-                      {KIND_LABEL[e.kind]}{e.moduleCode ? ` · ${e.moduleCode}` : ""}{e.endsOn && e.endsOn !== e.startsOn ? ` · until ${formatDate(e.endsOn)}` : ""}
+                    <p className="flex flex-wrap gap-x-3 text-xs text-muted">
+                      <span>{KIND_LABEL[e.kind]}</span>
+                      {e.moduleCode && <span>{e.moduleCode}</span>}
+                      {e.endsOn && e.endsOn !== e.startsOn && <span>until {formatDate(e.endsOn)}</span>}
                     </p>
                   </div>
                 </li>
@@ -87,16 +89,17 @@ async function DashboardContent() {
         <section aria-labelledby="notices-h">
           <h2 id="notices-h" className="text-lg font-semibold">Notices</h2>
           {notices.length === 0 ? (
-            <p className="mt-3 text-sm text-slate-600">No notices.</p>
+            <p className="mt-3 text-sm text-muted">No notices.</p>
           ) : (
             <ul className="mt-3 space-y-3">
               {notices.map((n) => (
-                <li key={n.id} className={`rounded-lg border bg-white p-3 ${n.pinned ? "border-amber-300" : "border-slate-200"}`}>
-                  <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
-                    {n.category === "sru" ? "SRU" : "Academic"}{n.pinned ? " · Pinned" : ""}
+                <li key={n.id} className={`rounded-lg border bg-surface p-3 ${n.pinned ? "border-warn-line" : "border-line"}`}>
+                  <p className="flex gap-x-3 text-xs text-muted">
+                    <span>{n.category === "sru" ? "SRU" : "Academic"}</span>
+                    {n.pinned && <span className="font-medium text-warn">Pinned</span>}
                   </p>
                   <h3 className="font-semibold">{n.title}</h3>
-                  <p className="mt-1 text-sm text-slate-700">{n.body}</p>
+                  <p className="mt-1 text-sm text-ink-soft">{n.body}</p>
                 </li>
               ))}
             </ul>

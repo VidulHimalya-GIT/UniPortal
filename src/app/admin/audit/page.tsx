@@ -13,18 +13,18 @@ export default function AuditPage(props: PageProps<"/admin/audit">) {
     <main className="mx-auto max-w-6xl p-6">
       <h1 className="text-2xl font-semibold">Audit log</h1>
       <AdminNav current="/admin/audit" />
-      <p className="mt-3 text-sm text-slate-600">
+      <p className="mt-3 text-sm text-muted">
         Every insert, update and delete on tracked tables, from the app, the Sheets sync or direct SQL. Dates are in campus time. The log can&apos;t be edited.
       </p>
-      <Suspense fallback={<p className="mt-6 text-slate-400">Loading audit log…</p>}>
+      <Suspense fallback={<p className="mt-6 text-muted">Loading audit log…</p>}>
         <Audit searchParams={props.searchParams} />
       </Suspense>
     </main>
   );
 }
 
-const input = "rounded-md border border-slate-300 bg-white px-2 py-1.5 text-sm";
-const ACTION_STYLE = { insert: "bg-green-100 text-green-900", update: "bg-sky-100 text-sky-900", delete: "bg-red-100 text-red-900" };
+const input = "rounded-md border border-line-strong bg-surface px-2 py-1.5 text-sm";
+const ACTION_STYLE = { insert: "bg-success-soft text-success", update: "bg-info-soft text-info", delete: "bg-danger-soft text-danger" };
 
 function qs(f: AuditFilter) {
   const p = new URLSearchParams();
@@ -48,34 +48,34 @@ async function Audit({ searchParams }: { searchParams: PageProps<"/admin/audit">
     <>
       <form className="mt-4 flex flex-wrap items-end gap-2" role="search">
         <div>
-          <label htmlFor="table" className="block text-xs text-slate-600">Table</label>
+          <label htmlFor="table" className="block text-xs text-muted">Table</label>
           <select id="table" name="table" defaultValue={filter.table ?? ""} className={input}>
             <option value="">All tables</option>
             {AUDITED_TABLES.map((t) => <option key={t} value={t}>{t}</option>)}
           </select>
         </div>
         <div>
-          <label htmlFor="user" className="block text-xs text-slate-600">Changed by (email, name or process)</label>
+          <label htmlFor="user" className="block text-xs text-muted">Changed by (email, name or process)</label>
           <input id="user" name="user" defaultValue={filter.user ?? ""} placeholder="e.g. nimal or sync:" className={input} />
         </div>
         <div>
-          <label htmlFor="from" className="block text-xs text-slate-600">From</label>
+          <label htmlFor="from" className="block text-xs text-muted">From</label>
           <input id="from" name="from" type="date" defaultValue={filter.from ?? ""} className={input} />
         </div>
         <div>
-          <label htmlFor="to" className="block text-xs text-slate-600">To</label>
+          <label htmlFor="to" className="block text-xs text-muted">To</label>
           <input id="to" name="to" type="date" defaultValue={filter.to ?? ""} className={input} />
         </div>
-        <button className="rounded-md bg-slate-900 px-3 py-1.5 text-sm font-medium text-white">Filter</button>
+        <button className="rounded-md bg-accent px-3 py-1.5 text-sm font-medium text-on-accent">Filter</button>
         <Link href="/admin/audit" className="px-2 py-1.5 text-sm underline">Clear</Link>
       </form>
 
       {rows.length === 0 ? (
-        <p className="mt-6 text-sm text-slate-600">No changes match those filters.</p>
+        <p className="mt-6 text-sm text-muted">No changes match those filters.</p>
       ) : (
         <div className="mt-4 overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="border-b text-slate-500">
+            <thead className="border-b text-muted">
               <tr><th className="py-2">When</th><th>Table</th><th>Action</th><th>By</th><th>Record</th><th>Changes</th></tr>
             </thead>
             <tbody>
@@ -87,8 +87,8 @@ async function Audit({ searchParams }: { searchParams: PageProps<"/admin/audit">
                     <td className="pr-3">{r.tableName}</td>
                     <td className="pr-3"><span className={`rounded px-2 py-0.5 text-xs font-medium ${ACTION_STYLE[r.action]}`}>{r.action}</span></td>
                     <td className="pr-3">
-                      {r.actorEmail ?? (r.actorLabel ? <span className="text-slate-600">{r.actorLabel}</span> : <span className="text-slate-600">Unknown</span>)}
-                      {r.actorEmail && r.actorLabel && <div className="text-xs text-slate-500">{r.actorLabel}</div>}
+                      {r.actorEmail ?? (r.actorLabel ? <span className="text-muted">{r.actorLabel}</span> : <span className="text-muted">Unknown</span>)}
+                      {r.actorEmail && r.actorLabel && <div className="text-xs text-muted">{r.actorLabel}</div>}
                     </td>
                     <td className="pr-3 font-mono text-xs">{r.recordId.slice(0, 8)}</td>
                     <td>
@@ -100,8 +100,8 @@ async function Audit({ searchParams }: { searchParams: PageProps<"/admin/audit">
                               <div key={d.field} className="py-0.5">
                                 <dt className="inline font-medium">{d.field}: </dt>
                                 <dd className="inline break-all">
-                                  {r.action !== "insert" && <><span className="text-red-800 line-through">{show(d.before)}</span>{" → "}</>}
-                                  <span className="text-green-800">{show(d.after)}</span>
+                                  {r.action !== "insert" && <><span className="text-danger line-through">{show(d.before)}</span>{" → "}</>}
+                                  <span className="text-success">{show(d.after)}</span>
                                 </dd>
                               </div>
                             ))}

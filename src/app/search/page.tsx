@@ -12,7 +12,7 @@ export default function SearchPage(props: PageProps<"/search">) {
   return (
     <main className="mx-auto max-w-3xl px-4 py-6">
       <h1 className="text-2xl font-semibold">Search</h1>
-      <Suspense fallback={<p className="mt-6 text-slate-400">Searching…</p>}>
+      <Suspense fallback={<p className="mt-6 text-muted">Searching…</p>}>
         <Results searchParams={props.searchParams} />
       </Suspense>
     </main>
@@ -28,24 +28,24 @@ async function Results({ searchParams }: { searchParams: PageProps<"/search">["s
     <>
       <form role="search" action="/search" className="mt-4 flex gap-2">
         <label htmlFor="q" className="sr-only">Search modules, documents, rooms, notices, dates and staff</label>
-        <input id="q" name="q" defaultValue={q} autoFocus placeholder="Module code, policy, room, lecturer…" className="flex-1 rounded-md border border-slate-300 px-3 py-2" />
-        <button className="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white">Search</button>
+        <input id="q" name="q" defaultValue={q} autoFocus placeholder="Module code, policy, room, lecturer…" className="flex-1 rounded-md border border-line-strong px-3 py-2" />
+        <button className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-on-accent">Search</button>
       </form>
       {q && (
         <section aria-live="polite" className="mt-6">
-          <p className="text-sm text-slate-600">{hits.length === 0 ? `No results for "${q}".` : `${hits.length} results for "${q}".`}</p>
-          <ul className="mt-3 divide-y divide-slate-200 rounded-lg border border-slate-200 bg-white">
+          <p className="text-sm text-muted">{hits.length === 0 ? `No results for "${q}".` : `${hits.length} results for "${q}".`}</p>
+          <ul className="mt-3 divide-y divide-line rounded-lg border border-line bg-surface">
             {hits.map((h, i) => {
               const external = /^(https?:|mailto:)/.test(h.href);
               return (
                 <li key={i} className="p-3">
-                  <span className="mr-2 rounded bg-slate-100 px-1.5 py-0.5 text-xs font-medium text-slate-700">{h.kind}</span>
+                  <span className="mr-2 rounded bg-sunken px-1.5 py-0.5 text-xs font-medium text-ink-soft">{h.kind}</span>
                   {external ? (
                     <a href={h.href} className="font-medium hover:underline" target={h.href.startsWith("http") ? "_blank" : undefined} rel="noreferrer">{h.title}</a>
                   ) : (
                     <Link href={h.href} className="font-medium hover:underline">{h.title}</Link>
                   )}
-                  <p className="mt-0.5 text-sm text-slate-600">{h.detail}</p>
+                  <p className="mt-0.5 text-sm text-muted">{h.detail}</p>
                 </li>
               );
             })}

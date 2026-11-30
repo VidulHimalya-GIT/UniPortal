@@ -12,7 +12,7 @@ export default function RolesPage(props: PageProps<"/admin/roles">) {
     <main className="mx-auto max-w-5xl p-6">
       <h1 className="text-2xl font-semibold">Role history</h1>
       <AdminNav current="/admin/roles" />
-      <Suspense fallback={<p className="mt-6 text-slate-400">Loading…</p>}>
+      <Suspense fallback={<p className="mt-6 text-muted">Loading…</p>}>
         <History searchParams={props.searchParams} />
       </Suspense>
     </main>
@@ -35,10 +35,10 @@ async function History({ searchParams }: { searchParams: PageProps<"/admin/roles
         </p>
       )}
       {rows.length === 0 ? (
-        <p className="mt-6 text-sm text-slate-600">No role changes yet.</p>
+        <p className="mt-6 text-sm text-muted">No role changes yet.</p>
       ) : (
         <table className="mt-4 w-full text-left text-sm">
-          <thead className="border-b text-slate-500">
+          <thead className="border-b text-muted">
             <tr><th className="py-2">When</th><th>Person</th><th>Change</th><th>By</th><th>Reason</th></tr>
           </thead>
           <tbody>

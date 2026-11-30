@@ -14,12 +14,12 @@ export default function SignInPage({ searchParams }: { searchParams: Search }) {
 async function SignInCard({ searchParams }: { searchParams: Search }) {
   const { error, callbackUrl } = await searchParams;
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-50 p-6">
-      <div className="w-full max-w-sm rounded-xl border border-slate-200 bg-white p-8 shadow-sm">
-        <h1 className="text-2xl font-semibold text-slate-900">UniPortal</h1>
-        <p className="mt-2 text-sm text-slate-600">Sign in with your IIT Google account.</p>
+    <main className="flex min-h-screen items-center justify-center bg-canvas p-6">
+      <div className="w-full max-w-sm rounded-lg border border-line bg-surface p-8">
+        <h1 className="text-2xl font-semibold text-ink">UniPortal</h1>
+        <p className="mt-2 text-sm text-muted">Sign in with your IIT Google account.</p>
         {error && (
-          <p role="alert" className="mt-4 rounded-md bg-red-50 p-3 text-sm text-red-800">
+          <p role="alert" className="mt-4 rounded-md bg-danger-soft p-3 text-sm text-danger">
             Only @iit.ac.lk accounts can sign in. Try again with your IIT account.
           </p>
         )}
@@ -27,7 +27,7 @@ async function SignInCard({ searchParams }: { searchParams: Search }) {
           <input type="hidden" name="callbackUrl" value={pathOnly(callbackUrl)} />
           <button
             type="submit"
-            className="w-full rounded-md bg-slate-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2"
+            className="w-full rounded-md bg-accent px-4 py-2.5 text-sm font-medium text-on-accent hover:bg-accent-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
           >
             Continue with Google
           </button>

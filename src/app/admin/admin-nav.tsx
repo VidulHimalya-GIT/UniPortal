@@ -10,18 +10,15 @@ const LINKS = [
 /** Sub-navigation for the system admin pages. */
 export function AdminNav({ current }: { current: string }) {
   return (
-    <nav aria-label="Admin" className="mt-2 text-sm">
-      <Link href="/admin" className="text-slate-600 underline">Admin</Link>
-      {LINKS.map((l) => (
-        <span key={l.href}>
-          <span className="mx-2 text-slate-400">·</span>
-          {l.href === current ? (
-            <span aria-current="page" className="font-semibold">{l.label}</span>
-          ) : (
-            <Link href={l.href} className="text-slate-600 underline">{l.label}</Link>
-          )}
-        </span>
-      ))}
+    <nav aria-label="Admin" className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+      <Link href="/admin" className="text-muted underline">Admin</Link>
+      {LINKS.map((l) =>
+        l.href === current ? (
+          <span key={l.href} aria-current="page" className="font-semibold">{l.label}</span>
+        ) : (
+          <Link key={l.href} href={l.href} className="text-muted underline">{l.label}</Link>
+        ),
+      )}
     </nav>
   );
 }
