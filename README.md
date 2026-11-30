@@ -35,6 +35,8 @@ Create the Google OAuth client in Google Cloud console (APIs & Services > Creden
 src/auth.ts            Auth.js config: Google only, @iit.ac.lk only, role in the session
 src/proxy.ts           Redirects signed-out users to /signin
 src/db/schema.ts       Drizzle schema
+src/sync/              Sheets sync: parsers, dataset templates, run engine
+src/app/admin/sync/    Sync admin page
 src/lib/               Shared server code
 drizzle/               SQL migrations
 ```
@@ -49,6 +51,19 @@ drizzle/               SQL migrations
 - Change roles only through `changeUserRole()` in `src/lib/roles.ts`. It logs the change to `role_changes` and refuses to remove the last system admin.
 
 Integration tests in `src/db/__tests__` run when `DATABASE_URL` is set. CI starts Postgres and runs them.
+
+## Google Sheets sync (phase 1)
+
+During development the department Sheets stay the source of truth. UniPortal copies them one way (Sheets to Postgres) and never writes back.
+
+- **Admin page:** `/admin/sync` (system admins and administrative staff). Connect a sheet, run a sync now, upload a CSV in the agreed template, see every run and download its issues list for the sheet owner.
+- **Schedule:** Vercel Cron calls `/api/cron/sync` daily at 06:00 Sri Lanka time (`vercel.json`; the Hobby plan allows one run a day). It needs `CRON_SECRET`.
+- **Google access:** create a service account, put its key in `GOOGLE_SERVICE_ACCOUNT_JSON`, and share each sheet with the service account email as a Viewer. Staff keep editing their sheets as they do now.
+- **Templates:** `src/sync/datasets.ts` lists the columns for each dataset. Headers are matched loosely ("Start Time", "start_time" and "From" all work), and extra columns are ignored.
+- **Matching:** every row needs a stable ID column (for example `session_id`). Rows are matched on it, never on row numbers.
+- **Bad data:** a missing required column stops the run and saves nothing. A bad row is skipped and listed with its row number, column and the reason; set `SYNC_BAD_ROW_POLICY=fail` to reject the whole run instead. Records that disappear from a sheet are reported, not deleted.
+- **Audit:** every change a sync makes is logged in `audit_log` as `sync:<run id>`.
+- **Order:** a full sync runs programmes, batches, groups, staff, modules, then timetable, calendar, reps, clubs and documents, so references exist first.
 
 ## Notes for contributors
 

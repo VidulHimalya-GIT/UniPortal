@@ -1,11 +1,11 @@
 import { sql } from "drizzle-orm";
 import { db } from "./index";
 
-export type Actor =
-  /** A signed-in person. */
-  | { userId: string; label?: string }
-  /** A system process such as the Sheets sync, e.g. "sync:<runId>" or "seed". */
-  | { userId?: undefined; label: string };
+/**
+ * Who is making a change: a signed-in user, a system process label such as
+ * "sync:<runId>" or "seed", or both (an admin who started a sync).
+ */
+export type Actor = { userId?: string; label?: string };
 
 type Tx = Parameters<Parameters<typeof db.transaction>[0]>[0];
 

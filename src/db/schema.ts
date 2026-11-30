@@ -373,6 +373,67 @@ export const AUDITED_TABLES = [
   "documents",
   "announcements",
   "quick_links",
+  "sync_sources",
 ] as const;
 
 export type User = typeof users.$inferSelect;
+
+// ---------- Google Sheets sync (phase 1: Sheets stay the source of truth) ----------
+
+export const DATASETS = [
+  "programmes",
+  "batches",
+  "groups",
+  "staff",
+  "modules",
+  "timetable",
+  "calendar",
+  "batch_reps",
+  "clubs",
+  "documents",
+] as const;
+export type Dataset = (typeof DATASETS)[number];
+export const datasetEnum = pgEnum("dataset", DATASETS);
+export const syncTriggerEnum = pgEnum("sync_trigger", ["scheduled", "manual", "upload"]);
+export const syncStatusEnum = pgEnum("sync_status", ["running", "succeeded", "partial", "failed"]);
+
+/** One Google Sheet tab that feeds one dataset. */
+export const syncSources = pgTable("sync_sources", {
+  id: id(),
+  name: text("name").notNull(),
+  dataset: datasetEnum("dataset").notNull(),
+  spreadsheetId: text("spreadsheet_id").notNull(),
+  /** A1 range or tab name, e.g. "Timetable" or "Timetable!A1:K". */
+  range: text("range").notNull(),
+  /** Who fixes the sheet when rows fail; the issues list goes to them. */
+  ownerEmail: text("owner_email"),
+  enabled: boolean("enabled").notNull().default(true),
+  ...timestamps(),
+});
+
+export type SyncIssue = { row: number | null; column: string | null; value?: string; message: string };
+
+/** Every run is logged with start, end, counts and errors (agreed import rule). */
+export const syncRuns = pgTable(
+  "sync_runs",
+  {
+    id: id(),
+    sourceId: uuid("source_id").references(() => syncSources.id, { onDelete: "set null" }),
+    dataset: datasetEnum("dataset").notNull(),
+    trigger: syncTriggerEnum("trigger").notNull(),
+    triggeredBy: uuid("triggered_by").references(() => users.id),
+    fileName: text("file_name"),
+    status: syncStatusEnum("status").notNull().default("running"),
+    startedAt: timestamp("started_at", { withTimezone: true }).notNull().defaultNow(),
+    finishedAt: timestamp("finished_at", { withTimezone: true }),
+    rowsRead: integer("rows_read").notNull().default(0),
+    inserted: integer("inserted").notNull().default(0),
+    updated: integer("updated").notNull().default(0),
+    unchanged: integer("unchanged").notNull().default(0),
+    skipped: integer("skipped").notNull().default(0),
+    /** Records in the database that no longer appear in the sheet. Reported, never deleted automatically. */
+    missingFromSource: jsonb("missing_from_source").$type<string[]>().notNull().default([]),
+    issues: jsonb("issues").$type<SyncIssue[]>().notNull().default([]),
+  },
+  (t) => [index("sync_runs_started_idx").on(t.startedAt)],
+);
