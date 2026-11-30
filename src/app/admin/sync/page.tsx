@@ -40,7 +40,7 @@ async function SyncAdmin() {
         {sources.length === 0 ? (
           <p className="mt-2 text-sm text-muted">No sheets connected yet.</p>
         ) : (
-          <div className="mt-3 overflow-x-auto rounded-lg border border-line" tabIndex={0} role="region" aria-labelledby="sources-h">
+          <div className="mt-3 overflow-x-auto border-y border-line" tabIndex={0} role="region" aria-labelledby="sources-h">
           <table className="data-table">
             <thead>
               <tr><th>Name</th><th>Dataset</th><th>Tab / range</th><th>Owner</th><th>Status</th><th><span className="sr-only">Actions</span></th></tr>
@@ -115,7 +115,7 @@ async function SyncAdmin() {
 
       <section className="panel mt-5 p-5" aria-labelledby="runs-h">
         <h2 id="runs-h" className="panel-title">Recent runs</h2>
-        <div className="mt-3 overflow-x-auto rounded-lg border border-line" tabIndex={0} role="region" aria-labelledby="runs-h">
+        <div className="mt-3 overflow-x-auto border-y border-line" tabIndex={0} role="region" aria-labelledby="runs-h">
         <table className="data-table">
           <thead>
             <tr><th>Started</th><th>Source</th><th>Trigger</th><th>Result</th><th>New</th><th>Changed</th><th>Same</th><th>Skipped</th><th>Problems</th></tr>

@@ -28,17 +28,18 @@ export default function PlannerPage(props: PageProps<"/planner">) {
 }
 
 const TONE: Record<Nudge["tone"], string> = {
-  warn: "border-warn-line bg-warn-soft text-warn",
-  info: "border-line bg-surface text-ink-soft",
-  good: "border-line bg-accent-soft text-accent",
+  warn: "bg-warn-soft text-warn",
+  info: "bg-sunken text-ink-soft",
+  good: "bg-accent-soft text-accent",
 };
 const TONE_LABEL: Record<Nudge["tone"], string> = { warn: "Heads up", info: "Note", good: "On track" };
 
-const BLOCK: Record<Block["kind"], { label: string; cls: string }> = {
-  class: { label: "Class", cls: "border-l-accent bg-surface" },
-  personal: { label: "Your plan", cls: "border-l-night bg-surface" },
-  study: { label: "Study", cls: "border-l-success bg-success-soft/50" },
-  free: { label: "Free", cls: "border-l-line-strong border-dashed bg-canvas" },
+/* Each block is a hairline row; its kind reads from a tinted label chip, never a side bar. */
+const BLOCK: Record<Block["kind"], { label: string; chip: string }> = {
+  class: { label: "Class", chip: "bg-accent-soft text-accent" },
+  personal: { label: "Your plan", chip: "bg-sunken text-ink" },
+  study: { label: "Study", chip: "bg-success-soft text-success" },
+  free: { label: "Free", chip: "border border-dashed border-line-strong text-muted" },
 };
 
 const at = (i: number) => ({ "--i": i }) as CSSProperties;
@@ -61,7 +62,7 @@ async function Planner({ searchParams }: { searchParams: PageProps<"/planner">["
     for (const [k, v] of Object.entries(extra)) p.set(k, v);
     return `?${p}`;
   };
-  const tab = (active: boolean) => `rounded-lg px-3 py-1.5 text-sm font-medium ${active ? "bg-night text-white" : "bg-surface text-ink-soft border border-line-strong hover:border-accent hover:text-accent"}`;
+  const tab = (active: boolean) => `inline-flex items-center pointer-coarse:min-h-11 rounded-lg px-3 py-1.5 text-sm font-medium ${active ? "bg-night text-on-night" : "bg-surface text-ink-soft border border-line-strong hover:border-accent hover:text-accent"}`;
   const hours = (m: number) => (m / 60).toFixed(m % 60 ? 1 : 0);
 
   return (
@@ -99,19 +100,19 @@ async function Planner({ searchParams }: { searchParams: PageProps<"/planner">["
           {plan.blocks.length === 0 ? (
             <p className="mt-4 rounded-lg bg-sunken p-4 text-sm text-muted">Nothing planned{isToday ? " for the rest of today" : ""}.</p>
           ) : (
-            <ol className="stagger mt-4 grid gap-2.5" aria-label="Your day, in time order">
+            <ol className="stagger mt-3 divide-y divide-line" aria-label="Your day, in time order">
               {plan.blocks.map((b, i) => (
-                <li key={`${b.kind}-${b.ref ?? i}-${b.start}`} style={at(i)} className={`flex gap-4 rounded-lg border border-line border-l-4 p-3.5 ${BLOCK[b.kind].cls} ${b.clash ? "!border-l-warn ring-1 ring-warn-line" : ""}`}>
-                  <p className="w-20 shrink-0 text-xs font-bold tabular-nums text-accent">
+                <li key={`${b.kind}-${b.ref ?? i}-${b.start}`} style={at(i)} className={`flex gap-4 py-3.5 ${b.clash ? "-mx-3 rounded-lg bg-warn-soft px-3" : ""}`}>
+                  <p className={`w-20 shrink-0 text-xs font-bold tabular-nums ${b.kind === "free" ? "text-muted" : "text-accent"}`}>
                     {clock(b.start)}<br /><span className="font-medium text-muted">to {clock(b.end)}</span>
                   </p>
                   <div className="min-w-0 flex-1">
                     <p className="flex flex-wrap items-center gap-2 text-xs font-semibold text-muted">
-                      <span>{BLOCK[b.kind].label}</span>
-                      {b.clash && <span className="rounded bg-warn-soft px-1.5 py-0.5 text-warn">Clash</span>}
+                      <span className={`rounded px-1.5 py-0.5 ${BLOCK[b.kind].chip}`}>{BLOCK[b.kind].label}</span>
+                      {b.clash && <span className="rounded border border-warn-line bg-surface px-1.5 py-0.5 text-warn">Clash</span>}
                       {b.cancelled && <span className="rounded bg-danger-soft px-1.5 py-0.5 text-danger">Cancelled</span>}
                     </p>
-                    <h3 className={`mt-0.5 font-semibold leading-snug ${b.cancelled ? "line-through decoration-danger/60" : ""}`}>{b.title}</h3>
+                    <h3 className={`mt-1 font-semibold leading-snug ${b.kind === "free" ? "text-ink-soft" : ""} ${b.cancelled ? "line-through decoration-danger/60" : ""}`}>{b.title}</h3>
                     {b.detail && <p className="mt-0.5 text-sm text-ink-soft">{b.detail}</p>}
                   </div>
                   {b.kind === "personal" && b.ref && (
@@ -134,10 +135,11 @@ async function Planner({ searchParams }: { searchParams: PageProps<"/planner">["
             {plan.nudges.length === 0 ? (
               <p className="mt-3 text-sm text-muted">Nothing to flag.</p>
             ) : (
-              <ul className="stagger mt-3 grid gap-2">
+              <ul className="stagger mt-2 divide-y divide-line">
                 {plan.nudges.map((n, i) => (
-                  <li key={i} style={at(i)} className={`rounded-lg border p-3 text-sm leading-relaxed ${TONE[n.tone]}`}>
-                    <span className="sr-only">{TONE_LABEL[n.tone]}: </span>{n.text}
+                  <li key={i} style={at(i)} className="flex items-baseline gap-3 py-3 text-sm leading-relaxed text-ink-soft">
+                    <span className={`shrink-0 rounded px-1.5 py-0.5 text-xs font-semibold ${TONE[n.tone]}`}>{TONE_LABEL[n.tone]}<span className="sr-only">:</span></span>
+                    <span>{n.text}</span>
                   </li>
                 ))}
               </ul>

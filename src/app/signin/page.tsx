@@ -9,10 +9,10 @@ const line = (i: number) => ({ "--i": i }) as CSSProperties;
 export default function SignInPage({ searchParams }: { searchParams: Search }) {
   return (
     <main className="no-rise grid min-h-screen lg:grid-cols-2">
-      <section className="flex flex-col justify-between gap-12 bg-night p-8 text-white sm:p-12 lg:p-16">
+      <section className="flex flex-col justify-between gap-12 bg-night p-8 text-on-night sm:p-12 lg:p-16">
         <div className="flex w-fit items-center gap-3">
           <Image src="/uniportal-mark.svg" alt="" width={37} height={40} priority unoptimized className="h-10 w-auto" />
-          <span className="font-display text-xl font-bold tracking-tight text-white">UniPortal</span>
+          <span className="font-display text-xl font-bold tracking-tight text-on-night">UniPortal</span>
         </div>
         <div className="max-w-2xl">
           <h1 className="font-display text-4xl font-bold leading-[1.1] tracking-[-0.03em] sm:text-5xl lg:text-6xl">
@@ -49,7 +49,7 @@ async function SignInCard({ searchParams }: { searchParams: Search }) {
       )}
       <form className="mt-6" action={signInWithGoogle}>
         <input type="hidden" name="callbackUrl" value={pathOnly(callbackUrl)} />
-        <button type="submit" className="btn h-12 w-full text-[0.9375rem]">
+        <button type="submit" className="btn h-12 w-full text-base">
           <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5 rounded-full bg-white p-0.5">
             <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
             <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />

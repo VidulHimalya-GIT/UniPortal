@@ -83,7 +83,7 @@ async function ModuleDetail({ params }: { params: PageProps<"/modules/[code]">["
       <section className="panel mt-5 p-5" aria-labelledby="classes-h">
         <h2 id="classes-h" className="panel-title">Weekly classes</h2>
         {sessions.length === 0 ? <p className="mt-3 text-sm text-muted">No classes scheduled.</p> : (
-          <div className="mt-3 overflow-x-auto rounded-lg border border-line" tabIndex={0} role="region" aria-labelledby="classes-h">
+          <div className="mt-3 overflow-x-auto border-y border-line" tabIndex={0} role="region" aria-labelledby="classes-h">
           <table className="data-table">
             <thead><tr><th>Day</th><th>Time</th><th>Group</th><th>Room</th><th>Type</th>{hasStatus && <th>Status</th>}</tr></thead>
             <tbody>

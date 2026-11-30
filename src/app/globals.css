@@ -23,6 +23,7 @@
   --night-line: #3a3a3f;
   --night-ink: #d4d4d6;
   --night-muted: #a8a8ad;
+  --on-night: #ffffff;
   --highlight: #a9bcf2; /* accent tint for text on the dark panels only */
 
   /* Status colours stay the same in every scheme so their meaning never moves. */
@@ -60,6 +61,7 @@
   --color-night-line: var(--night-line);
   --color-night-ink: var(--night-ink);
   --color-night-muted: var(--night-muted);
+  --color-on-night: var(--on-night);
   --color-highlight: var(--highlight);
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
@@ -71,7 +73,7 @@
   --color-warn-line: var(--warn-line);
   --color-info: var(--info);
   --color-info-soft: var(--info-soft);
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-playfair), Georgia, serif;
 }
 
@@ -99,8 +101,20 @@
   }
 
   h1,
-  h2 {
+  h2,
+  h3 {
     text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  /* Browser placeholder grey is 3.4:1; hints read at the muted text colour (7:1). */
+  ::placeholder {
+    color: var(--muted);
+    opacity: 1;
   }
 
   /* Playfair defaults to old-style figures; dates and day numbers read better lining. */
@@ -214,6 +228,14 @@
     font-size: 0.875rem;
     color: var(--ink);
   }
+  /* Fingers get a 44px target; mouse and trackpad keep the compact intranet sizes. */
+  @media (pointer: coarse) {
+    .btn,
+    .btn-quiet,
+    .field {
+      min-height: 2.75rem;
+    }
+  }
   .field:hover:not(:disabled) {
     border-color: var(--ink-soft);
   }
@@ -238,7 +260,8 @@
     border-bottom: 1px solid var(--line);
     background: var(--sunken);
     color: var(--ink-soft);
-    font-size: 0.8125rem;
+    font-size: 0.75rem;
+    font-weight: 600;
   }
   .data-table :is(th, td) {
     padding: 0.6rem 0.75rem;

@@ -77,7 +77,7 @@ async function Audit({ searchParams }: { searchParams: PageProps<"/admin/audit">
       {rows.length === 0 ? (
         <p className="mt-6 text-sm text-muted">No changes match those filters.</p>
       ) : (
-        <div className="panel mt-5 overflow-x-auto" tabIndex={0} role="region" aria-label="Audit entries">
+        <div className="panel mt-5 overflow-x-auto pb-2" tabIndex={0} role="region" aria-label="Audit entries">
           <table className="data-table">
             <thead>
               <tr><th>When</th><th className="hidden md:table-cell">Table</th><th>Action</th><th>By</th><th className="hidden md:table-cell">Record</th><th>Changes</th></tr>

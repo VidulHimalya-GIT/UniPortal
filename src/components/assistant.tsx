@@ -108,18 +108,18 @@ export function Assistant({ staff, firstName }: { staff: boolean; firstName: str
         hidden={!open}
         className="assistant-panel fixed inset-x-3 bottom-3 top-[5.25rem] z-50 flex flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl sm:inset-x-auto sm:bottom-20 sm:right-5 sm:top-auto sm:h-[min(36rem,calc(100dvh-7.5rem))] sm:w-[26rem]"
       >
-        <header className="flex items-center gap-3 bg-night px-4 py-3 text-white">
+        <header className="flex items-center gap-3 bg-night px-4 py-3 text-on-night">
           <span className="grid size-8 place-items-center rounded-lg bg-accent" aria-hidden="true"><Icon name="sparkle" className="size-4" /></span>
           <div className="min-w-0 flex-1">
             <h2 id={titleId} className="font-semibold leading-tight">Ask UniPortal</h2>
             <p className="text-xs text-night-muted">Answers from your timetable, deadlines and notices</p>
           </div>
           {messages.length > 0 && (
-            <button type="button" onClick={() => { abortRef.current?.abort(); setMessages([]); setBusy(false); inputRef.current?.focus(); }} className="rounded-md px-2 py-1 text-xs font-medium text-night-ink hover:bg-night-raised hover:text-white">
+            <button type="button" onClick={() => { abortRef.current?.abort(); setMessages([]); setBusy(false); inputRef.current?.focus(); }} className="rounded-md px-2 py-1 text-xs font-medium text-night-ink hover:bg-night-raised hover:text-on-night">
               New chat
             </button>
           )}
-          <button type="button" onClick={() => { setOpen(false); buttonRef.current?.focus(); }} aria-label="Close Ask UniPortal" className="grid size-8 place-items-center rounded-md text-night-ink hover:bg-night-raised hover:text-white">
+          <button type="button" onClick={() => { setOpen(false); buttonRef.current?.focus(); }} aria-label="Close Ask UniPortal" className="grid size-8 place-items-center rounded-md text-night-ink hover:bg-night-raised hover:text-on-night">
             <Icon name="close" className="size-4" />
           </button>
         </header>
@@ -169,7 +169,7 @@ export function Assistant({ staff, firstName }: { staff: boolean; firstName: str
             <Icon name="send" className="size-4" />
           </button>
         </form>
-        <p className="px-3 pb-2 text-[0.6875rem] text-muted">AI answers can be wrong. Check anything important on the page itself.</p>
+        <p className="px-3 pb-2 text-xs text-muted">AI answers can be wrong. Check anything important on the page itself.</p>
       </section>
     </>
   );

@@ -72,7 +72,7 @@ export function AppShell({ links, user }: { links: NavLink[]; user: User }) {
         )}
 
         <div className="ml-auto flex items-center gap-3">
-          <div className="grid size-10 place-items-center rounded-lg bg-night text-sm font-semibold text-white" aria-hidden="true">{initials}</div>
+          <div className="grid size-10 place-items-center rounded-lg bg-night text-sm font-semibold text-on-night" aria-hidden="true">{initials}</div>
           <div className="hidden min-w-0 flex-col leading-tight sm:flex">
             <span className="max-w-48 truncate text-sm font-semibold" title={user.email}>{user.name ?? user.email}</span>
             <span className="text-xs text-muted">{user.role}</span>
@@ -104,9 +104,9 @@ export function AppShell({ links, user }: { links: NavLink[]; user: User }) {
                   <Link
                     href={l.href}
                     aria-current={active ? "page" : undefined}
-                    className={`nav-item flex h-11 items-center gap-3.5 rounded-lg px-3.5 text-sm font-medium ${active ? "bg-accent text-white" : "hover:bg-night-raised hover:text-white"}`}
+                    className={`nav-item flex h-11 items-center gap-3.5 rounded-lg px-3.5 text-sm font-medium ${active ? "bg-accent text-on-night" : "hover:bg-night-raised hover:text-on-night"}`}
                   >
-                    <Icon name={l.icon} className={`nav-icon size-[1.15rem] ${active ? "text-white" : "text-night-muted"}`} />
+                    <Icon name={l.icon} className={`nav-icon size-[1.15rem] ${active ? "text-on-night" : "text-night-muted"}`} />
                     {l.label}
                   </Link>
                 </li>

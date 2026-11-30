@@ -104,9 +104,9 @@ test.describe("day planner, digest and assistant", () => {
     await page.goto(`/planner?date=${tuesday}`);
     await expect(page.getByRole("list", { name: "Your day, in time order" })).toBeVisible();
     const title = `Dentist ${Date.now()}`;
-    await page.getByLabel("What").fill(title);
-    await page.getByLabel("From").fill("08:00");
-    await page.getByLabel("To").fill("18:00");
+    await page.getByLabel("What", { exact: true }).fill(title);
+    await page.getByLabel("From", { exact: true }).fill("08:00");
+    await page.getByLabel("To", { exact: true }).fill("18:00");
     await page.getByRole("button", { name: "Add to my day" }).click();
     await expect(page.getByRole("heading", { name: title })).toBeVisible();
     await expect(page.getByText(/Clash from .* overlaps/).first()).toBeVisible();
