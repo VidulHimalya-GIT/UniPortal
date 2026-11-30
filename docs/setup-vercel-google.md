@@ -1,5 +1,7 @@
 # Setting up UniPortal on Vercel with Google sign-in
 
+For the short go-live list for `uniportal.live`, see [deploy-uniportal-live.md](deploy-uniportal-live.md).
+
 This guide takes UniPortal from the repository to a working deployment: database, Google sign-in for `@iit.ac.lk` accounts, the Google Sheets sync, and the daily cron job. Allow about an hour the first time.
 
 You need:
@@ -20,7 +22,9 @@ Every environment variable mentioned here is listed, with comments, in [`.env.ex
 
 ## 2. Apply the migrations
 
-Vercel builds do **not** change the database. Run the migrations from your machine whenever `drizzle/` changes (and once now):
+Production deploys on Vercel apply pending migrations automatically: `vercel.json` sets the build command to `npm run vercel-build`, which runs `drizzle-kit migrate` before `next build` when `VERCEL_ENV` is `production`. It uses `MIGRATION_DATABASE_URL`, else `DATABASE_URL_UNPOOLED` (added by the Neon integration), else `DATABASE_URL`. Preview deploys never touch the database. Set `SKIP_DB_MIGRATE=1` to turn this off.
+
+To run them by hand instead (for example outside Vercel):
 
 ```bash
 npm ci
@@ -82,7 +86,7 @@ Use a different `AUTH_SECRET` for Preview and Production. Changing it later sign
 ## 6. Deploy
 
 1. **Add New > Project**, import the GitHub repository. Vercel detects Next.js; keep the default build settings.
-2. Under **Settings > Functions**, set the function region to the one closest to your database (for example Singapore, `sin1`). This keeps pages fast.
+2. `vercel.json` already runs functions in Singapore (`sin1`). If your database is elsewhere, change `regions` there to the closest region.
 3. Deploy. Every push to `main` deploys to production, and every pull request gets a preview.
 4. Under **Settings > Domains**, add the portal's domain. Then make sure step 3's redirect URI uses that exact domain.
 
