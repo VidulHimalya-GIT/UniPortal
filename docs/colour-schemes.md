@@ -4,6 +4,8 @@ Every colour in UniPortal reads from the variables in the `:root` block at the t
 
 The app shell (dark sidebar and date panel) also reads `--night` to `--highlight` from that block. Those are neutrals plus a light accent tint for text on the dark panels; when you swap schemes, retint `--highlight` from the new accent and keep it at 7:1 or better on `--night`.
 
+Graphite also has a dark variant in the `@media (prefers-color-scheme: dark)` block that follows `:root`. If you switch to another scheme, either write a matching dark block (keep cobalt-tint links at 4.5:1 on the dark surface and set `--on-accent` dark) or delete the Graphite dark block so the new scheme stays light everywhere.
+
 Each scheme was rendered on the sign-in, dashboard and timetable pages and passed the same axe WCAG 2.1 A/AA rules CI runs. Minimum ratios: body and muted text 5.6:1 or better on every background, white on the accent 5.3:1 or better, input borders 3:1 or better.
 
 ## Harbour: navy on cool grey. Formal and calm, the safest fit for a university.

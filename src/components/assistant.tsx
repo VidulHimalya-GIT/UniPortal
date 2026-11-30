@@ -106,7 +106,7 @@ export function Assistant({ staff, firstName }: { staff: boolean; firstName: str
         aria-modal="false"
         aria-labelledby={titleId}
         hidden={!open}
-        className="assistant-panel fixed inset-x-3 bottom-3 top-[5.25rem] z-50 flex flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl sm:inset-x-auto sm:bottom-20 sm:right-5 sm:top-auto sm:h-[min(36rem,calc(100dvh-7.5rem))] sm:w-[26rem]"
+        className="assistant-panel fixed inset-x-3 bottom-3 top-[5.25rem] z-50 flex flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-[var(--shadow-drawer)] sm:inset-x-auto sm:bottom-20 sm:right-5 sm:top-auto sm:h-[min(36rem,calc(100dvh-7.5rem))] sm:w-[26rem]"
       >
         <header className="flex items-center gap-3 bg-night px-4 py-3 text-on-night">
           <span className="grid size-8 place-items-center rounded-lg bg-accent" aria-hidden="true"><Icon name="sparkle" className="size-4" /></span>

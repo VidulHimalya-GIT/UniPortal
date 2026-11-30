@@ -24,6 +24,9 @@
   --night-ink: #d4d4d6;
   --night-muted: #a8a8ad;
   --on-night: #ffffff;
+  /* The current segmented tab or admin sub-nav item */
+  --selected: var(--night);
+  --on-selected: var(--on-night);
   --highlight: #a9bcf2; /* accent tint for text on the dark panels only */
 
   /* Status colours stay the same in every scheme so their meaning never moves. */
@@ -41,6 +44,52 @@
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --shadow-card: 0 1px 2px rgb(20 22 25 / 0.04), 0 6px 18px rgb(20 22 25 / 0.05);
   --shadow-lift: 0 2px 4px rgb(20 22 25 / 0.05), 0 14px 32px rgb(20 22 25 / 0.09);
+  --shadow-drawer: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+
+  color-scheme: light;
+}
+
+/* Dark: the same Graphite world after hours. Surfaces step up from a near-black
+   ground, the night shell sinks below it, cobalt lifts to a readable tint and
+   status colours keep their hue with the lightness turned up for 4.5:1. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --canvas: #111113;
+    --surface: #1b1b1e;
+    --sunken: #26262a;
+    --ink: #ececee;
+    --ink-soft: #cfcfd3;
+    --muted: #a3a3aa;
+    --line: #303035;
+    --line-strong: #6e6e76;
+    --accent: #8da4ee;
+    --accent-hover: #a9bcf2;
+    --accent-soft: #1f2947;
+    --on-accent: #0d1530;
+
+    --night: #09090b;
+    --night-raised: #1c1c20;
+    --night-line: #2a2a2f;
+    --selected: #ececee;
+    --on-selected: #111113;
+
+    --danger: #f19a9a;
+    --danger-soft: #3a1616;
+    --danger-line: #6e2a2a;
+    --success: #7fd19b;
+    --success-soft: #12301d;
+    --warn: #f0b366;
+    --warn-soft: #35240c;
+    --warn-line: #6b4a17;
+    --info: #8fb8ea;
+    --info-soft: #14263b;
+
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 6px 18px rgb(0 0 0 / 0.25);
+    --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.45), 0 14px 32px rgb(0 0 0 / 0.4);
+    --shadow-drawer: 0 25px 50px -12px rgb(0 0 0 / 0.6);
+
+    color-scheme: dark;
+  }
 }
 
 @theme inline {
@@ -62,6 +111,8 @@
   --color-night-ink: var(--night-ink);
   --color-night-muted: var(--night-muted);
   --color-on-night: var(--on-night);
+  --color-selected: var(--selected);
+  --color-on-selected: var(--on-selected);
   --color-highlight: var(--highlight);
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);

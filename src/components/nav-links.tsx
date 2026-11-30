@@ -93,7 +93,7 @@ export function AppShell({ links, user }: { links: NavLink[]; user: User }) {
         id="app-sidebar"
         ref={navRef}
         data-open={open}
-        className="app-sidebar fixed bottom-0 left-0 top-[4.5rem] z-40 flex w-64 flex-col overflow-y-auto bg-night px-4 pb-5 pt-6 text-night-ink shadow-2xl lg:z-20 lg:shadow-none"
+        className="app-sidebar fixed bottom-0 left-0 top-[4.5rem] z-40 flex w-64 flex-col overflow-y-auto bg-night px-4 pb-5 pt-6 text-night-ink shadow-[var(--shadow-drawer)] lg:z-20 lg:shadow-none"
       >
         <nav aria-label="Main">
           <ul className="grid gap-1.5">
@@ -104,9 +104,9 @@ export function AppShell({ links, user }: { links: NavLink[]; user: User }) {
                   <Link
                     href={l.href}
                     aria-current={active ? "page" : undefined}
-                    className={`nav-item flex h-11 items-center gap-3.5 rounded-lg px-3.5 text-sm font-medium ${active ? "bg-accent text-on-night" : "hover:bg-night-raised hover:text-on-night"}`}
+                    className={`nav-item flex h-11 items-center gap-3.5 rounded-lg px-3.5 text-sm font-medium ${active ? "bg-accent text-on-accent" : "hover:bg-night-raised hover:text-on-night"}`}
                   >
-                    <Icon name={l.icon} className={`nav-icon size-[1.15rem] ${active ? "text-on-night" : "text-night-muted"}`} />
+                    <Icon name={l.icon} className={`nav-icon size-[1.15rem] ${active ? "text-on-accent" : "text-night-muted"}`} />
                     {l.label}
                   </Link>
                 </li>

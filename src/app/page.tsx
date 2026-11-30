@@ -67,7 +67,7 @@ async function DashboardContent() {
           </h1>
           <p className="mt-2 text-muted">Your classes, dates and notices for today.</p>
         </div>
-        <div className="flex min-w-60 items-center justify-between gap-6 rounded-xl bg-night px-5 py-3.5 text-on-night shadow-[0_10px_24px_rgb(22_24_26/0.16)] sm:py-4">
+        <div className="flex min-w-60 items-center justify-between gap-6 rounded-xl bg-night px-5 py-3.5 text-on-night shadow-[var(--shadow-lift)] sm:py-4">
           <p className="font-semibold">
             <span className="text-highlight">Today,</span> {formatDate(now.isoDate, { weekday: "long", day: "numeric", month: "long" })}
           </p>

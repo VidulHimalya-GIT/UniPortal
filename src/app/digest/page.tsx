@@ -35,7 +35,7 @@ async function Digest({ searchParams }: { searchParams: PageProps<"/digest">["se
   const [today, deliveries] = await Promise.all([noticesForDigest(user, 1), recentDeliveries(user.id)]);
   const week = askedWeek || today.length === 0;
   const qs = (p: Record<string, string>) => `?${new URLSearchParams({ lang, ...(week && askedWeek ? { range: "week" } : {}), ...p })}`;
-  const tab = (active: boolean) => `inline-flex items-center pointer-coarse:min-h-11 rounded-lg px-3 py-1.5 text-sm font-medium ${active ? "bg-night text-on-night" : "bg-surface text-ink-soft border border-line-strong hover:border-accent hover:text-accent"}`;
+  const tab = (active: boolean) => `inline-flex items-center pointer-coarse:min-h-11 rounded-lg px-3 py-1.5 text-sm font-medium ${active ? "bg-selected text-on-selected" : "bg-surface text-ink-soft border border-line-strong hover:border-accent hover:text-accent"}`;
 
   return (
     <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1.6fr)_minmax(18rem,1fr)]">

@@ -62,7 +62,7 @@ async function Planner({ searchParams }: { searchParams: PageProps<"/planner">["
     for (const [k, v] of Object.entries(extra)) p.set(k, v);
     return `?${p}`;
   };
-  const tab = (active: boolean) => `inline-flex items-center pointer-coarse:min-h-11 rounded-lg px-3 py-1.5 text-sm font-medium ${active ? "bg-night text-on-night" : "bg-surface text-ink-soft border border-line-strong hover:border-accent hover:text-accent"}`;
+  const tab = (active: boolean) => `inline-flex items-center pointer-coarse:min-h-11 rounded-lg px-3 py-1.5 text-sm font-medium ${active ? "bg-selected text-on-selected" : "bg-surface text-ink-soft border border-line-strong hover:border-accent hover:text-accent"}`;
   const hours = (m: number) => (m / 60).toFixed(m % 60 ? 1 : 0);
 
   return (

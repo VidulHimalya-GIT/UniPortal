@@ -14,7 +14,7 @@ export function AdminNav({ current }: { current: string }) {
       <Link href="/admin" className="inline-flex items-center pointer-coarse:min-h-11 rounded-lg px-3 py-1.5 font-medium text-muted hover:bg-sunken hover:text-ink">Admin</Link>
       {LINKS.map((l) =>
         l.href === current ? (
-          <span key={l.href} aria-current="page" className="inline-flex items-center pointer-coarse:min-h-11 rounded-lg bg-night px-3 py-1.5 font-semibold text-on-night">{l.label}</span>
+          <span key={l.href} aria-current="page" className="inline-flex items-center pointer-coarse:min-h-11 rounded-lg bg-selected px-3 py-1.5 font-semibold text-on-selected">{l.label}</span>
         ) : (
           <Link key={l.href} href={l.href} className="inline-flex items-center pointer-coarse:min-h-11 rounded-lg px-3 py-1.5 font-medium text-muted hover:bg-sunken hover:text-ink">{l.label}</Link>
         ),
