@@ -23,6 +23,10 @@
   --night-line: #3a3a3f;
   --night-ink: #d4d4d6;
   --night-muted: #a8a8ad;
+  --on-night: #ffffff;
+  /* The current segmented tab or admin sub-nav item */
+  --selected: var(--night);
+  --on-selected: var(--on-night);
   --highlight: #a9bcf2; /* accent tint for text on the dark panels only */
 
   /* Status colours stay the same in every scheme so their meaning never moves. */
@@ -40,6 +44,52 @@
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --shadow-card: 0 1px 2px rgb(20 22 25 / 0.04), 0 6px 18px rgb(20 22 25 / 0.05);
   --shadow-lift: 0 2px 4px rgb(20 22 25 / 0.05), 0 14px 32px rgb(20 22 25 / 0.09);
+  --shadow-drawer: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+
+  color-scheme: light;
+}
+
+/* Dark: the same Graphite world after hours. Surfaces step up from a near-black
+   ground, the night shell sinks below it, cobalt lifts to a readable tint and
+   status colours keep their hue with the lightness turned up for 4.5:1. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --canvas: #111113;
+    --surface: #1b1b1e;
+    --sunken: #26262a;
+    --ink: #ececee;
+    --ink-soft: #cfcfd3;
+    --muted: #a3a3aa;
+    --line: #303035;
+    --line-strong: #6e6e76;
+    --accent: #8da4ee;
+    --accent-hover: #a9bcf2;
+    --accent-soft: #1f2947;
+    --on-accent: #0d1530;
+
+    --night: #09090b;
+    --night-raised: #1c1c20;
+    --night-line: #2a2a2f;
+    --selected: #ececee;
+    --on-selected: #111113;
+
+    --danger: #f19a9a;
+    --danger-soft: #3a1616;
+    --danger-line: #6e2a2a;
+    --success: #7fd19b;
+    --success-soft: #12301d;
+    --warn: #f0b366;
+    --warn-soft: #35240c;
+    --warn-line: #6b4a17;
+    --info: #8fb8ea;
+    --info-soft: #14263b;
+
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 6px 18px rgb(0 0 0 / 0.25);
+    --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.45), 0 14px 32px rgb(0 0 0 / 0.4);
+    --shadow-drawer: 0 25px 50px -12px rgb(0 0 0 / 0.6);
+
+    color-scheme: dark;
+  }
 }
 
 @theme inline {
@@ -60,6 +110,9 @@
   --color-night-line: var(--night-line);
   --color-night-ink: var(--night-ink);
   --color-night-muted: var(--night-muted);
+  --color-on-night: var(--on-night);
+  --color-selected: var(--selected);
+  --color-on-selected: var(--on-selected);
   --color-highlight: var(--highlight);
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
@@ -71,7 +124,7 @@
   --color-warn-line: var(--warn-line);
   --color-info: var(--info);
   --color-info-soft: var(--info-soft);
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-playfair), Georgia, serif;
 }
 
@@ -99,8 +152,20 @@
   }
 
   h1,
-  h2 {
+  h2,
+  h3 {
     text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  /* Browser placeholder grey is 3.4:1; hints read at the muted text colour (7:1). */
+  ::placeholder {
+    color: var(--muted);
+    opacity: 1;
   }
 
   /* Playfair defaults to old-style figures; dates and day numbers read better lining. */
@@ -214,6 +279,14 @@
     font-size: 0.875rem;
     color: var(--ink);
   }
+  /* Fingers get a 44px target; mouse and trackpad keep the compact intranet sizes. */
+  @media (pointer: coarse) {
+    .btn,
+    .btn-quiet,
+    .field {
+      min-height: 2.75rem;
+    }
+  }
   .field:hover:not(:disabled) {
     border-color: var(--ink-soft);
   }
@@ -238,7 +311,8 @@
     border-bottom: 1px solid var(--line);
     background: var(--sunken);
     color: var(--ink-soft);
-    font-size: 0.8125rem;
+    font-size: 0.75rem;
+    font-weight: 600;
   }
   .data-table :is(th, td) {
     padding: 0.6rem 0.75rem;
@@ -457,4 +531,8 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .typing span, .assistant-panel:not([hidden]) { animation: none; }
+  /* Still dots read as "writing", stepped so they don't look like a disabled control. */
+  .typing span { opacity: 0.85; }
+  .typing span:nth-child(2) { opacity: 0.6; }
+  .typing span:nth-child(3) { opacity: 0.35; }
 }

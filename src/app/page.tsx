@@ -67,7 +67,7 @@ async function DashboardContent() {
           </h1>
           <p className="mt-2 text-muted">Your classes, dates and notices for today.</p>
         </div>
-        <div className="flex min-w-60 items-center justify-between gap-6 rounded-xl bg-night px-5 py-3.5 text-white shadow-[0_10px_24px_rgb(22_24_26/0.16)] sm:py-4">
+        <div className="flex min-w-60 items-center justify-between gap-6 rounded-xl bg-night px-5 py-3.5 text-on-night shadow-[var(--shadow-lift)] sm:py-4">
           <p className="font-semibold">
             <span className="text-highlight">Today,</span> {formatDate(now.isoDate, { weekday: "long", day: "numeric", month: "long" })}
           </p>
@@ -148,7 +148,7 @@ async function DashboardContent() {
                   <li key={n.id} style={at(i)} className="flex gap-4 py-4 first:pt-0 last:pb-0">
                     <div className="flex h-14 w-12 shrink-0 flex-col items-center justify-center rounded-lg border border-line bg-canvas" aria-hidden="true">
                       <span className="font-display text-xl font-bold leading-none">{d.day}</span>
-                      <span className="mt-1 text-[0.6875rem] font-bold text-accent">{d.month}</span>
+                      <span className="mt-1 text-xs font-bold text-accent">{d.month}</span>
                     </div>
                     <div className="min-w-0">
                       <h3 className="font-semibold leading-snug">{n.title}</h3>

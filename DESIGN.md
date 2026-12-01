@@ -53,12 +53,12 @@ typography:
     letterSpacing: "-0.02em"
     fontFeature: "lnum"
   body:
-    fontFamily: "Inter, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Public Sans, ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 400
     lineHeight: 1.5
   label:
-    fontFamily: "Inter, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Public Sans, ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.75rem"
     fontWeight: 700
     lineHeight: 1.33
@@ -150,7 +150,7 @@ Density is moderate. Panels hold lists divided by hairlines, not nested cards, a
 
 **Key Characteristics:**
 - A fixed shell: 72px white topbar, 256px night sidebar from 1024px up, a drawer below that.
-- Playfair Display for page and panel titles, Inter for everything else.
+- Playfair Display for page and panel titles, Public Sans for everything else.
 - One accent, cobalt, for action and time; status colours never change with the scheme.
 - White 12px-radius panels with hairline borders and soft two-layer shadows.
 - All movement sits behind `prefers-reduced-motion: no-preference`.
@@ -169,13 +169,17 @@ Cobalt on a warm-neutral grey, with a near-black shell and a fixed set of status
 - **Recessed Grey** (sunken): table headers, empty-state wells, disabled fields and hover fills on light ground.
 - **Graphite Ink** (ink): body text and headings. Ink-soft carries secondary lines inside panels; muted carries metadata, captions and helper text.
 - **Hairline** (line) divides list rows and frames panels; **Rule Grey** (line-strong) borders fields and quiet buttons, where a 3:1 border is required, and colours inactive timeline dots.
-- **Night** (night, night-raised, night-line, night-ink, night-muted): the sidebar, the date panel, the sign-in story panel and active segmented tabs. Night-raised is the sidebar hover fill.
+- **Night** (night, night-raised, night-line, night-ink, night-muted, on-night): the sidebar, the date panel and the sign-in story panel. Night-raised is the sidebar hover fill.
+- **Selected** (selected, on-selected): the current segmented tab, admin sub-nav item and the timetable's "Today" chip. Night in light, near-white in dark, so the current tab always stands out from the surface.
+
+### Dark scheme
+The same Graphite world after hours, switched by the device's `prefers-color-scheme`. Surfaces step up from a #111113 ground (surface #1b1b1e, sunken #26262a); the night shell sinks below it (#09090b); cobalt lifts to #8da4ee with dark on-accent text; status colours keep their hue with lightness raised to 4.5:1 or better. Every page is checked by axe in both schemes.
 
 ### Status
 - **Danger, Success, Warn, Info**, each with a soft background and, for danger and warn, a border step. They mark cancelled classes, sync results, audit actions, pinned notices and online sessions.
 
 ### Named Rules
-**The Fixed Status Rule.** Danger, success, warn and info keep the same values in every scheme, so "Cancelled" and "Pinned" never change meaning. No scheme may use red or amber as its accent; red belongs to danger status (and to the IIT logo, which is an image, not a token).
+**The Fixed Status Rule.** Danger, success, warn and info keep the same hues in every scheme, so "Cancelled" and "Pinned" never change meaning; only the dark scheme lifts their lightness, for contrast. No scheme may use red or amber as its accent; red belongs to danger status (and to the IIT logo, which is an image, not a token).
 
 **The Night Highlight Rule.** Highlight is for text on night surfaces only, at 7:1 or better. When a scheme changes, retint highlight from the new accent.
 
@@ -184,9 +188,9 @@ Cobalt on a warm-neutral grey, with a near-black shell and a fixed set of status
 ## Typography
 
 **Display Font:** Playfair Display (with Georgia, serif), loaded at 600 and 700
-**Body Font:** Inter (with ui-sans-serif, system-ui, sans-serif)
+**Body Font:** Public Sans (with ui-sans-serif, system-ui, sans-serif)
 
-**Character:** A bold, tightly tracked serif gives each page an institutional title, and Inter keeps the timetable data plain and legible underneath it.
+**Character:** A bold, tightly tracked serif gives each page an institutional title, and Public Sans, a civic, institutional sans with honest tabular figures, keeps the timetable data plain and legible underneath it. (Inter was retired because it reads as the default face of generated UI.)
 
 ### Hierarchy
 - **Display** (700, 2.25rem rising to 3rem from 640px, 1.1, -0.03em): the dashboard greeting and the sign-in headline, which grows to 3.75rem on wide screens.
@@ -274,7 +278,7 @@ A 48px by 56px canvas tile with a hairline border: the day number in Playfair bo
 
 ### Do:
 - **Do** read every colour from the `:root` variables, and switch schemes by swapping that block for one in `docs/colour-schemes.md`.
-- **Do** fill the current sidebar page with cobalt, and fill the current segmented tab or admin sub-nav item with night.
+- **Do** fill the current sidebar page with cobalt, and fill the current segmented tab or admin sub-nav item with the selected token (night in light, near-white in dark).
 - **Do** open every inner page with the serif page-head title, then white panels on the grey ground.
 - **Do** keep list rows inside a panel and divide them with hairlines.
 - **Do** keep all movement behind `prefers-reduced-motion: no-preference`, so with reduced motion content appears at once and colour and state changes still show.
@@ -285,4 +289,6 @@ A 48px by 56px canvas tile with a hairline border: the day number in Playfair bo
 - **Don't** put highlight on light surfaces; it exists only for text on night.
 - **Don't** nest cards inside panels or add shadow values beyond card, lift and the drawer.
 - **Don't** set dates or day numbers in Playfair's old-style figures.
+- **Don't** mark a row's kind with a bar down one side of a rounded box; give it a labelled chip (as the day planner does).
+- **Don't** ship a control under 44px tall on a touch screen; `.btn`, `.btn-quiet`, `.field` and the segmented tabs grow on coarse pointers.
 - **Don't** add a second authored animation; the coming-up timeline is the one moment, and the sign-in headline reveal belongs to sign-in.

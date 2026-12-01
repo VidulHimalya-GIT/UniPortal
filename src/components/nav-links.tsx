@@ -48,7 +48,7 @@ export function AppShell({ links, user }: { links: NavLink[]; user: User }) {
           aria-controls="app-sidebar"
           aria-expanded={open}
           aria-label={open ? "Close navigation" : "Open navigation"}
-          className="-ml-1 grid size-10 place-items-center rounded-lg text-ink hover:bg-sunken lg:hidden"
+          className="-ml-1 grid size-10 pointer-coarse:size-11 place-items-center rounded-lg text-ink hover:bg-sunken lg:hidden"
         >
           <Icon name={open ? "close" : "menu"} />
         </button>
@@ -72,13 +72,13 @@ export function AppShell({ links, user }: { links: NavLink[]; user: User }) {
         )}
 
         <div className="ml-auto flex items-center gap-3">
-          <div className="grid size-10 place-items-center rounded-lg bg-night text-sm font-semibold text-white" aria-hidden="true">{initials}</div>
+          <div className="grid size-10 place-items-center rounded-lg bg-night text-sm font-semibold text-on-night" aria-hidden="true">{initials}</div>
           <div className="hidden min-w-0 flex-col leading-tight sm:flex">
             <span className="max-w-48 truncate text-sm font-semibold" title={user.email}>{user.name ?? user.email}</span>
             <span className="text-xs text-muted">{user.role}</span>
           </div>
           <form action={signOutAction} className="border-l border-line pl-3">
-            <button className="flex items-center gap-1.5 rounded-md px-2 py-1.5 text-sm font-medium text-muted hover:text-accent">
+            <button className="flex items-center gap-1.5 rounded-md px-2 py-1.5 pointer-coarse:min-h-11 text-sm font-medium text-muted hover:text-accent">
               <Icon name="signout" className="size-4" />
               <span className="hidden sm:inline">Sign out</span>
               <span className="sr-only sm:hidden">Sign out</span>
@@ -93,7 +93,7 @@ export function AppShell({ links, user }: { links: NavLink[]; user: User }) {
         id="app-sidebar"
         ref={navRef}
         data-open={open}
-        className="app-sidebar fixed bottom-0 left-0 top-[4.5rem] z-40 flex w-64 flex-col overflow-y-auto bg-night px-4 pb-5 pt-6 text-night-ink shadow-2xl lg:z-20 lg:shadow-none"
+        className="app-sidebar fixed bottom-0 left-0 top-[4.5rem] z-40 flex w-64 flex-col overflow-y-auto bg-night px-4 pb-5 pt-6 text-night-ink shadow-[var(--shadow-drawer)] lg:z-20 lg:shadow-none"
       >
         <nav aria-label="Main">
           <ul className="grid gap-1.5">
@@ -104,9 +104,9 @@ export function AppShell({ links, user }: { links: NavLink[]; user: User }) {
                   <Link
                     href={l.href}
                     aria-current={active ? "page" : undefined}
-                    className={`nav-item flex h-11 items-center gap-3.5 rounded-lg px-3.5 text-sm font-medium ${active ? "bg-accent text-white" : "hover:bg-night-raised hover:text-white"}`}
+                    className={`nav-item flex h-11 items-center gap-3.5 rounded-lg px-3.5 text-sm font-medium ${active ? "bg-accent text-on-accent" : "hover:bg-night-raised hover:text-on-night"}`}
                   >
-                    <Icon name={l.icon} className={`nav-icon size-[1.15rem] ${active ? "text-white" : "text-night-muted"}`} />
+                    <Icon name={l.icon} className={`nav-icon size-[1.15rem] ${active ? "text-on-accent" : "text-night-muted"}`} />
                     {l.label}
                   </Link>
                 </li>

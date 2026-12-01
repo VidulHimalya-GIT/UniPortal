@@ -69,7 +69,7 @@
       "refersTo": "button-primary",
       "description": "Cobalt action button; lightens on hover.",
       "html": "<button class=\"ds-btn\">Run sync now</button>",
-      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; border: 0; border-radius: 0.5rem; background: var(--accent); padding: 0.5rem 1rem; font: 600 0.875rem/1.25rem Inter, system-ui, sans-serif; color: var(--on-accent); cursor: pointer; transition: background-color 150ms ease-out; } .ds-btn:hover { background: var(--accent-hover); } .ds-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .ds-btn:active { transform: translateY(1px); }"
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; border: 0; border-radius: 0.5rem; background: var(--accent); padding: 0.5rem 1rem; font: 600 0.875rem/1.25rem Public Sans, system-ui, sans-serif; color: var(--on-accent); cursor: pointer; transition: background-color 150ms ease-out; } .ds-btn:hover { background: var(--accent-hover); } .ds-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .ds-btn:active { transform: translateY(1px); }"
     },
     {
       "name": "Quiet Button",
@@ -77,7 +77,7 @@
       "refersTo": "button-quiet",
       "description": "Secondary action; border and text turn cobalt on hover.",
       "html": "<button class=\"ds-btn-quiet\">Download CSV</button>",
-      "css": ".ds-btn-quiet { display: inline-flex; align-items: center; gap: 0.5rem; border: 1px solid var(--line-strong); border-radius: 0.5rem; background: var(--surface); padding: 0.45rem 0.9rem; font: 500 0.875rem/1.25rem Inter, system-ui, sans-serif; color: var(--ink); cursor: pointer; transition: color 150ms ease-out, border-color 150ms ease-out; } .ds-btn-quiet:hover { border-color: var(--accent); color: var(--accent); } .ds-btn-quiet:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .ds-btn-quiet:active { transform: translateY(1px); }"
+      "css": ".ds-btn-quiet { display: inline-flex; align-items: center; gap: 0.5rem; border: 1px solid var(--line-strong); border-radius: 0.5rem; background: var(--surface); padding: 0.45rem 0.9rem; font: 500 0.875rem/1.25rem Public Sans, system-ui, sans-serif; color: var(--ink); cursor: pointer; transition: color 150ms ease-out, border-color 150ms ease-out; } .ds-btn-quiet:hover { border-color: var(--accent); color: var(--accent); } .ds-btn-quiet:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; } .ds-btn-quiet:active { transform: translateY(1px); }"
     },
     {
       "name": "Search Field",
@@ -85,7 +85,7 @@
       "refersTo": "field",
       "description": "Topbar search well on canvas with a leading stroke icon.",
       "html": "<label class=\"ds-search\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4\"/></svg><input type=\"search\" placeholder=\"Modules, rooms, lecturers, notices…\" aria-label=\"Search UniPortal\"></label>",
-      "css": ".ds-search { display: flex; align-items: center; gap: 0.75rem; height: 2.75rem; max-width: 36rem; border: 1px solid var(--line); border-radius: 0.5rem; background: var(--canvas); padding: 0 0.875rem; color: var(--muted); } .ds-search svg { width: 1.1rem; height: 1.1rem; flex-shrink: 0; } .ds-search input { width: 100%; border: 0; background: transparent; outline: none; font: 400 0.875rem Inter, system-ui, sans-serif; color: var(--ink); } .ds-search input::placeholder { color: var(--muted); } .ds-search:focus-within { border-color: var(--line-strong); background: var(--surface); }"
+      "css": ".ds-search { display: flex; align-items: center; gap: 0.75rem; height: 2.75rem; max-width: 36rem; border: 1px solid var(--line); border-radius: 0.5rem; background: var(--canvas); padding: 0 0.875rem; color: var(--muted); } .ds-search svg { width: 1.1rem; height: 1.1rem; flex-shrink: 0; } .ds-search input { width: 100%; border: 0; background: transparent; outline: none; font: 400 0.875rem Public Sans, system-ui, sans-serif; color: var(--ink); } .ds-search input::placeholder { color: var(--muted); } .ds-search:focus-within { border-color: var(--line-strong); background: var(--surface); }"
     },
     {
       "name": "Sidebar Navigation",
@@ -93,7 +93,7 @@
       "refersTo": "nav-item",
       "description": "Night sidebar; the current page fills cobalt, hover fills night-raised and nudges the icon.",
       "html": "<nav class=\"ds-nav\" aria-label=\"Main\"><a href=\"#\" aria-current=\"page\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 10.5 12 3l9 7.5M5 9v11h5v-6h4v6h5V9\"/></svg>Dashboard</a><a href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 6h16v14H4zM4 10h16M8 3v4M16 3v4\"/></svg>Timetable</a><a href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 20a2 2 0 0 0 2 2h13v-4\"/></svg>Modules</a></nav>",
-      "css": ".ds-nav { display: grid; gap: 0.375rem; width: 14rem; background: var(--night); padding: 1.5rem 1rem; } .ds-nav a { display: flex; align-items: center; gap: 0.875rem; height: 2.75rem; border-radius: 0.5rem; padding: 0 0.875rem; font: 500 0.875rem Inter, system-ui, sans-serif; color: var(--night-ink); text-decoration: none; transition: background-color 150ms ease-out, color 150ms ease-out; } .ds-nav svg { width: 1.15rem; height: 1.15rem; color: var(--night-muted); transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-nav a:hover { background: var(--night-raised); color: #fff; } .ds-nav a:hover svg { transform: translateX(2px); } .ds-nav a[aria-current] { background: var(--accent); color: var(--on-accent); } .ds-nav a[aria-current] svg { color: var(--on-accent); } .ds-nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }"
+      "css": ".ds-nav { display: grid; gap: 0.375rem; width: 14rem; background: var(--night); padding: 1.5rem 1rem; } .ds-nav a { display: flex; align-items: center; gap: 0.875rem; height: 2.75rem; border-radius: 0.5rem; padding: 0 0.875rem; font: 500 0.875rem Public Sans, system-ui, sans-serif; color: var(--night-ink); text-decoration: none; transition: background-color 150ms ease-out, color 150ms ease-out; } .ds-nav svg { width: 1.15rem; height: 1.15rem; color: var(--night-muted); transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-nav a:hover { background: var(--night-raised); color: #fff; } .ds-nav a:hover svg { transform: translateX(2px); } .ds-nav a[aria-current] { background: var(--accent); color: var(--on-accent); } .ds-nav a[aria-current] svg { color: var(--on-accent); } .ds-nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }"
     },
     {
       "name": "Segmented Tabs",
@@ -101,7 +101,7 @@
       "refersTo": "segment",
       "description": "Timetable view and day pickers; the current item fills night.",
       "html": "<nav class=\"ds-seg\" aria-label=\"View\"><a href=\"#\" aria-current=\"page\">Day</a><a href=\"#\">Week</a></nav>",
-      "css": ".ds-seg { display: flex; gap: 0.375rem; } .ds-seg a { border: 1px solid var(--line-strong); border-radius: 0.5rem; background: var(--surface); padding: 0.375rem 0.875rem; font: 500 0.875rem Inter, system-ui, sans-serif; color: var(--ink-soft); text-decoration: none; } .ds-seg a:hover { border-color: var(--accent); color: var(--accent); } .ds-seg a[aria-current] { border-color: var(--night); background: var(--night); color: #fff; } .ds-seg a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }"
+      "css": ".ds-seg { display: flex; gap: 0.375rem; } .ds-seg a { border: 1px solid var(--line-strong); border-radius: 0.5rem; background: var(--surface); padding: 0.375rem 0.875rem; font: 500 0.875rem Public Sans, system-ui, sans-serif; color: var(--ink-soft); text-decoration: none; } .ds-seg a:hover { border-color: var(--accent); color: var(--accent); } .ds-seg a[aria-current] { border-color: var(--night); background: var(--night); color: #fff; } .ds-seg a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }"
     },
     {
       "name": "Status Chip",
@@ -109,7 +109,7 @@
       "refersTo": "chip-cancelled",
       "description": "Word-labelled status on a soft status background.",
       "html": "<span class=\"ds-chip ds-chip-danger\">Cancelled</span> <span class=\"ds-chip ds-chip-info\">Online</span> <span class=\"ds-chip ds-chip-warn\">Pinned</span>",
-      "css": ".ds-chip { display: inline-block; border-radius: 0.25rem; padding: 0.125rem 0.375rem; font: 600 0.75rem/1rem Inter, system-ui, sans-serif; } .ds-chip-danger { background: var(--danger-soft); color: var(--danger); } .ds-chip-info { background: var(--info-soft); color: var(--info); } .ds-chip-warn { background: var(--warn-soft); color: var(--warn); }"
+      "css": ".ds-chip { display: inline-block; border-radius: 0.25rem; padding: 0.125rem 0.375rem; font: 600 0.75rem/1rem Public Sans, system-ui, sans-serif; } .ds-chip-danger { background: var(--danger-soft); color: var(--danger); } .ds-chip-info { background: var(--info-soft); color: var(--info); } .ds-chip-warn { background: var(--warn-soft); color: var(--warn); }"
     },
     {
       "name": "Panel",
@@ -117,7 +117,7 @@
       "refersTo": "panel",
       "description": "White data panel with a serif title and hairline-divided rows.",
       "html": "<section class=\"ds-panel\"><h2>Today's classes</h2><ul><li><p class=\"ds-time\">8:30 AM to 10:30 AM</p><h3>Client-Server Architectures</h3><p class=\"ds-meta\">5COSC022C · Lecture</p></li><li><p class=\"ds-time\">10:30 AM to 12:30 PM</p><h3>Client-Server Architectures</h3><p class=\"ds-meta\">5COSC022C · Tutorial</p></li></ul></section>",
-      "css": ".ds-panel { max-width: 32rem; border: 1px solid var(--line); border-radius: 0.75rem; background: var(--surface); box-shadow: 0 1px 2px rgb(20 22 25 / 0.04), 0 6px 18px rgb(20 22 25 / 0.05); padding: 1.5rem; color: var(--ink); font-family: Inter, system-ui, sans-serif; } .ds-panel h2 { margin: 0; font: 700 1.5rem/1.2 'Playfair Display', Georgia, serif; letter-spacing: -0.02em; font-variant-numeric: lining-nums; } .ds-panel ul { list-style: none; margin: 0.75rem 0 0; padding: 0; } .ds-panel li { padding: 0.875rem 0; border-top: 1px solid var(--line); } .ds-panel li:first-child { border-top: 0; } .ds-panel h3 { margin: 0.375rem 0 0; font-size: 1rem; font-weight: 600; } .ds-time { margin: 0; font-size: 0.75rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--accent); } .ds-meta { margin: 0.125rem 0 0; font-size: 0.75rem; color: var(--muted); }"
+      "css": ".ds-panel { max-width: 32rem; border: 1px solid var(--line); border-radius: 0.75rem; background: var(--surface); box-shadow: 0 1px 2px rgb(20 22 25 / 0.04), 0 6px 18px rgb(20 22 25 / 0.05); padding: 1.5rem; color: var(--ink); font-family: Public Sans, system-ui, sans-serif; } .ds-panel h2 { margin: 0; font: 700 1.5rem/1.2 'Playfair Display', Georgia, serif; letter-spacing: -0.02em; font-variant-numeric: lining-nums; } .ds-panel ul { list-style: none; margin: 0.75rem 0 0; padding: 0; } .ds-panel li { padding: 0.875rem 0; border-top: 1px solid var(--line); } .ds-panel li:first-child { border-top: 0; } .ds-panel h3 { margin: 0.375rem 0 0; font-size: 1rem; font-weight: 600; } .ds-time { margin: 0; font-size: 0.75rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--accent); } .ds-meta { margin: 0.125rem 0 0; font-size: 0.75rem; color: var(--muted); }"
     },
     {
       "name": "Coming-up Timeline",
@@ -125,7 +125,7 @@
       "refersTo": "panel",
       "description": "Signature rail with a ringed dot per date; deadlines cobalt, exams night, other dates rule grey.",
       "html": "<ul class=\"ds-timeline\"><li style=\"--dot: var(--line-strong)\"><p class=\"ds-date\">Now</p><p class=\"ds-t\">Semester 1 teaching</p><p class=\"ds-k\">Term</p></li><li><p class=\"ds-date\">Tue 8 Dec</p><p class=\"ds-t\">Coursework 1 due</p><p class=\"ds-k\">Deadline</p></li><li style=\"--dot: var(--night)\"><p class=\"ds-date\">Mon 14 Dec</p><p class=\"ds-t\">Mid-term exam</p><p class=\"ds-k\">Exams</p></li></ul>",
-      "css": ".ds-timeline { position: relative; list-style: none; margin: 0; padding: 0 0 0 1.75rem; display: grid; gap: 1.25rem; font-family: Inter, system-ui, sans-serif; background: var(--surface); } .ds-timeline::before { content: ''; position: absolute; left: 0.4rem; top: 0.35rem; bottom: 0.35rem; width: 1px; background: var(--line); } .ds-timeline li { position: relative; } .ds-timeline li::before { content: ''; position: absolute; left: -1.75rem; top: 0.2rem; width: 0.8rem; height: 0.8rem; box-sizing: border-box; border-radius: 999px; background: var(--surface); border: 3px solid var(--dot, var(--accent)); box-shadow: 0 0 0 3px var(--surface); } .ds-timeline p { margin: 0; } .ds-date { font-size: 0.75rem; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; } .ds-t { margin-top: 0.125rem; font-weight: 600; color: var(--ink); } .ds-k { font-size: 0.875rem; color: var(--muted); }"
+      "css": ".ds-timeline { position: relative; list-style: none; margin: 0; padding: 0 0 0 1.75rem; display: grid; gap: 1.25rem; font-family: Public Sans, system-ui, sans-serif; background: var(--surface); } .ds-timeline::before { content: ''; position: absolute; left: 0.4rem; top: 0.35rem; bottom: 0.35rem; width: 1px; background: var(--line); } .ds-timeline li { position: relative; } .ds-timeline li::before { content: ''; position: absolute; left: -1.75rem; top: 0.2rem; width: 0.8rem; height: 0.8rem; box-sizing: border-box; border-radius: 999px; background: var(--surface); border: 3px solid var(--dot, var(--accent)); box-shadow: 0 0 0 3px var(--surface); } .ds-timeline p { margin: 0; } .ds-date { font-size: 0.75rem; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; } .ds-t { margin-top: 0.125rem; font-weight: 600; color: var(--ink); } .ds-k { font-size: 0.875rem; color: var(--muted); }"
     }
   ],
   "narrative": {
@@ -133,13 +133,13 @@
     "overview": "UniPortal looks like IIT's own intranet: a white topbar carrying the IIT logo and search, a near-black sidebar down the left, and a serif title opening every page. Inside that frame sit white panels of live data (classes, dates, notices, tables) on a neutral grey ground. The shell stays fixed and quiet so the day's data reads first, and the dashboard turns away from the generic SaaS layout of a top nav over a grid of cards.\n\nColour comes from the Graphite scheme: cobalt on neutral grey. Cobalt marks what you can act on (the current page in the sidebar, links, primary buttons, times and dates) and nothing else. Every colour reads from the `:root` block in `src/app/globals.css`, so the whole app can switch scheme by replacing that block; the alternatives live in `docs/colour-schemes.md`, which this file points to rather than repeats.\n\nDensity is moderate. Panels hold lists divided by hairlines, not nested cards, and motion is one authored moment (the coming-up timeline drawing in) plus quiet feedback.",
     "keyCharacteristics": [
       "A fixed shell: 72px white topbar, 256px night sidebar from 1024px up, a drawer below that.",
-      "Playfair Display for page and panel titles, Inter for everything else.",
+      "Playfair Display for page and panel titles, Public Sans for everything else.",
       "One accent, cobalt, for action and time; status colours never change with the scheme.",
       "White 12px-radius panels with hairline borders and soft two-layer shadows.",
       "All movement sits behind `prefers-reduced-motion: no-preference`."
     ],
     "rules": [
-      { "name": "The Fixed Status Rule", "body": "Danger, success, warn and info keep the same values in every scheme, so \"Cancelled\" and \"Pinned\" never change meaning. No scheme may use red or amber as its accent; red belongs to danger status (and to the IIT logo, which is an image, not a token).", "section": "colors" },
+      { "name": "The Fixed Status Rule", "body": "Danger, success, warn and info keep the same hues in every scheme, so \"Cancelled\" and \"Pinned\" never change meaning. No scheme may use red or amber as its accent; red belongs to danger status (and to the IIT logo, which is an image, not a token).", "section": "colors" },
       { "name": "The Night Highlight Rule", "body": "Highlight is for text on night surfaces only, at 7:1 or better. When a scheme changes, retint highlight from the new accent.", "section": "colors" },
       { "name": "The Not By Colour Alone Rule", "body": "Status always has a word: a cancelled class gets a \"Cancelled\" chip and a line-through title, and a pinned notice says \"Pinned\".", "section": "colors" },
       { "name": "The Lining Figures Rule", "body": "Every serif heading uses lining figures, because Playfair's old-style numbers make dates and day numbers wobble.", "section": "typography" },
@@ -148,7 +148,7 @@
     ],
     "dos": [
       "**Do** read every colour from the `:root` variables, and switch schemes by swapping that block for one in `docs/colour-schemes.md`.",
-      "**Do** fill the current sidebar page with cobalt, and fill the current segmented tab or admin sub-nav item with night.",
+      "**Do** fill the current sidebar page with cobalt, and fill the current segmented tab or admin sub-nav item with the selected token (night in light, near-white in dark).",
       "**Do** open every inner page with the serif page-head title, then white panels on the grey ground.",
       "**Do** keep list rows inside a panel and divide them with hairlines.",
       "**Do** keep all movement behind `prefers-reduced-motion: no-preference`, so with reduced motion content appears at once and colour and state changes still show.",

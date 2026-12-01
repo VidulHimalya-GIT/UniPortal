@@ -35,7 +35,7 @@ async function Digest({ searchParams }: { searchParams: PageProps<"/digest">["se
   const [today, deliveries] = await Promise.all([noticesForDigest(user, 1), recentDeliveries(user.id)]);
   const week = askedWeek || today.length === 0;
   const qs = (p: Record<string, string>) => `?${new URLSearchParams({ lang, ...(week && askedWeek ? { range: "week" } : {}), ...p })}`;
-  const tab = (active: boolean) => `rounded-lg px-3 py-1.5 text-sm font-medium ${active ? "bg-night text-white" : "bg-surface text-ink-soft border border-line-strong hover:border-accent hover:text-accent"}`;
+  const tab = (active: boolean) => `inline-flex items-center pointer-coarse:min-h-11 rounded-lg px-3 py-1.5 text-sm font-medium ${active ? "bg-selected text-on-selected" : "bg-surface text-ink-soft border border-line-strong hover:border-accent hover:text-accent"}`;
 
   return (
     <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1.6fr)_minmax(18rem,1fr)]">
@@ -104,11 +104,11 @@ async function Preview({ user, lang, days }: { user: User; lang: DigestLanguage;
   const summary = await summarizeNotices(notices, lang);
   return (
     <>
-      <div className="mt-5 rounded-xl border border-line bg-canvas p-5">
+      <div className="mt-5 border-t border-line pt-5">
         <p className="text-xs font-semibold text-muted">
           {summary.ai ? `AI summary of ${notices.length} ${notices.length === 1 ? "notice" : "notices"}` : `${notices.length} ${notices.length === 1 ? "notice" : "notices"}`}
         </p>
-        <div lang={summary.ai ? lang : "en"} className="mt-2 whitespace-pre-line text-[0.9375rem] leading-relaxed text-ink">{summary.text}</div>
+        <div lang={summary.ai ? lang : "en"} className="mt-2 whitespace-pre-line max-w-[68ch] text-base leading-relaxed text-ink">{summary.text}</div>
       </div>
       {!summary.ai && (
         <p className="mt-3 text-sm text-muted">
@@ -117,9 +117,9 @@ async function Preview({ user, lang, days }: { user: User; lang: DigestLanguage;
       )}
       <details className="mt-4 text-sm">
         <summary className="cursor-pointer font-semibold text-accent">The notices it covers</summary>
-        <ul className="mt-2 grid gap-2">
+        <ul className="mt-2 divide-y divide-line">
           {notices.map((n) => (
-            <li key={n.id} className="rounded-lg border border-line p-3">
+            <li key={n.id} className="py-3">
               <p className="font-semibold">{n.title}</p>
               <p className="mt-0.5 text-ink-soft">{n.body}</p>
             </li>
@@ -132,7 +132,7 @@ async function Preview({ user, lang, days }: { user: User; lang: DigestLanguage;
 
 function PreviewSkeleton() {
   return (
-    <div className="mt-5 rounded-xl border border-line bg-canvas p-5" aria-busy="true">
+    <div className="mt-5 border-t border-line pt-5" aria-busy="true">
       <p className="text-sm text-muted">Writing the summary…</p>
       <div className="mt-3 grid gap-2" aria-hidden="true">
         {[90, 75, 82, 60].map((w) => <div key={w} className="h-3 animate-pulse rounded bg-sunken motion-reduce:animate-none" style={{ width: `${w}%` }} />)}

@@ -70,14 +70,14 @@ async function Audit({ searchParams }: { searchParams: PageProps<"/admin/audit">
           <input id="to" name="to" type="date" defaultValue={filter.to ?? ""} className={input} />
         </div>
         <button className="btn">Filter</button>
-        <Link href="/admin/audit" className="px-2 py-2 text-sm font-medium text-muted underline hover:text-accent">Clear</Link>
+        <Link href="/admin/audit" className="inline-flex items-center px-2 py-2 pointer-coarse:min-h-11 text-sm font-medium text-muted underline hover:text-accent">Clear</Link>
       </form>
       <p id="user-help" className="mt-2 text-xs text-muted">&ldquo;Changed by&rdquo; also matches processes, such as sync: for Sheets imports or seed for demo data.</p>
 
       {rows.length === 0 ? (
         <p className="mt-6 text-sm text-muted">No changes match those filters.</p>
       ) : (
-        <div className="panel mt-5 overflow-x-auto" tabIndex={0} role="region" aria-label="Audit entries">
+        <div className="panel mt-5 overflow-x-auto pb-2" tabIndex={0} role="region" aria-label="Audit entries">
           <table className="data-table">
             <thead>
               <tr><th>When</th><th className="hidden md:table-cell">Table</th><th>Action</th><th>By</th><th className="hidden md:table-cell">Record</th><th>Changes</th></tr>

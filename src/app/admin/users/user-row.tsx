@@ -67,7 +67,7 @@ export function UserRow({ user, roles, departments, isSelf }: Props) {
               <button form={formId} disabled={pending} className="btn px-3 py-1">
                 {pending ? "Saving…" : "Confirm"}
               </button>
-              <button type="button" onClick={() => setConfirming(false)} className="px-2 py-1 text-sm underline">Cancel</button>
+              <button type="button" onClick={() => setConfirming(false)} className="px-2 py-1 pointer-coarse:min-h-11 text-sm underline">Cancel</button>
             </div>
           </div>
         ) : (

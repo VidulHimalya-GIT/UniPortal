@@ -43,7 +43,7 @@ async function Timetable({ searchParams }: { searchParams: PageProps<"/timetable
   for (const s of sessions) byDay.set(s.day, [...(byDay.get(s.day) ?? []), s]);
   const days = WEEK.filter((d) => ["mon", "tue", "wed", "thu", "fri"].includes(d) || byDay.has(d));
   const showGroup = !cohort.groupId;
-  const tab = (active: boolean) => `rounded-lg px-3.5 py-1.5 text-sm font-medium ${active ? "bg-night text-white" : "bg-surface text-ink-soft border border-line-strong hover:border-accent hover:text-accent"}`;
+  const tab = (active: boolean) => `inline-flex items-center pointer-coarse:min-h-11 rounded-lg px-3.5 py-1.5 text-sm font-medium ${active ? "bg-selected text-on-selected" : "bg-surface text-ink-soft border border-line-strong hover:border-accent hover:text-accent"}`;
 
   return (
     <>
@@ -82,9 +82,9 @@ async function Timetable({ searchParams }: { searchParams: PageProps<"/timetable
       ) : (
         <div className="stagger mt-6 grid gap-3 md:grid-cols-5">
           {days.map((d) => (
-            <section key={d} aria-labelledby={`h-${d}`} className={`rounded-xl p-2 ${d === now.day ? "bg-sunken" : ""}`}>
-              <h2 id={`h-${d}`} className="flex items-center gap-2 px-1 py-1 text-sm font-semibold text-ink-soft">
-                {DAY_LABEL[d]} {d === now.day && <span className="rounded bg-night px-1.5 py-0.5 text-xs font-semibold text-white">Today</span>}
+            <section key={d} aria-labelledby={`h-${d}`} className="p-1">
+              <h2 id={`h-${d}`} className={`flex items-center gap-2 border-b-2 px-1 pb-2 pt-1 text-sm font-semibold ${d === now.day ? "border-accent text-ink" : "border-line text-ink-soft"}`}>
+                {DAY_LABEL[d]} {d === now.day && <span className="rounded bg-selected px-1.5 py-0.5 text-xs font-semibold text-on-selected">Today</span>}
               </h2>
               <div className="mt-2 space-y-2">
                 {(byDay.get(d) ?? []).map((s) => <SessionCard key={s.id} s={s} showGroup={showGroup} />)}
